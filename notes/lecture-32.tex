@@ -168,14 +168,303 @@
 \tableofcontents
 \vspace{0.45em}
 
-% Source: handwritten Lecture 31, Dec. 2, pp. 1--7.
-\section{Analytic continuation}
+% Source: handwritten Lecture 30, Nov. 30, pp. 2--4.
+\section{Holomorphicity of parameter-dependent integrals}\label{sec:hol-integrals}
 
-In Lecture~31 we introduced two functions initially defined only on right
-half-planes: the Riemann zeta function $\zeta(s)=\sum_{n=1}^{\infty} n^{-s}$
-on $\{\Real s > 1\}$, and the Gamma function
-$\Gamma(s)=\int_0^{\infty} e^{-t}t^{s-1}\,dt$ on $\{\Real s > 0\}$. We now
-make precise what it means to extend such a function to all of $\C$.
+To prepare for the Mellin transform identity from Lecture~31, we investigate
+the Gamma function $\Gamma(s)=\int_0^{\infty} e^{-t}t^{s-1}\,dt$
+for $\Real s>0$. To prove that $\Gamma$ is holomorphic, we first ask when
+an improper integral defines a holomorphic function of a parameter.
+
+\begin{definition}[Absolute integrability and uniform convergence]
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item A continuous function $f:[0,\infty)\to\C$ is \emph{absolutely
+       integrable} if
+       \[
+        \int_0^{\infty} |f(t)|\,dt
+        = \lim_{B\to\infty}\int_0^{B} |f(t)|\,dt < \infty.
+       \]
+ \item Let $U\subseteq\C$ be open and let $f:[0,\infty)\times U\to\C$ be
+       continuous. The improper integral $\int_0^{\infty}f(t,z)\,dt$
+       \emph{converges uniformly} on $K\subseteq U$ if for every $\varepsilon>0$
+       there exists $B_0>0$ (independent of $z\in K$) such that for all
+       $B_2 > B_1 > B_0$ and all $z\in K$,
+       \[
+        \left|\int_{B_1}^{B_2} f(t,z)\,dt\right| < \varepsilon.
+       \]
+\end{enumerate}
+For a general interval $I$ and a continuous function $f:I\times U\to\C$,
+apply the uniform Cauchy criterion to both tails. For every
+$\varepsilon>0$ there must be a compact subinterval $J_0\subseteq I$ such
+that $\bigl|\int_J f(t,z)\,dt\bigr|<\varepsilon$ for all $z\in K$ and all
+compact subintervals $J$ in either tail, with endpoints allowed at the
+ends of $J_0$. Once two truncations contain $J_0$, their difference is a
+sum of at most two signed integrals over such tails. This gives a uniform
+limit of the truncated integrals $F_n(z)=\int_{I_n}f(t,z)\,dt$ for any
+increasing exhaustion of $I$ by compact intervals $I_n$. The limit is
+independent of the exhaustion.
+\end{definition}
+
+\begin{lemma}[Holomorphicity of parameter-dependent integrals]\label{lem:hol-integral}
+Let $I\subseteq\R$ be an interval (possibly open or unbounded), let
+$U\subseteq\C$ be open, and let $f:I\times U\to\C$ be continuous. Assume:
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item for each compact subset $K\subseteq U$, the improper integral
+       $\int_I f(t,z)\,dt$ converges uniformly on $K$.
+ \item for each fixed $t\in I$, the function $z\mapsto f(t,z)$ is
+       holomorphic on $U$.
+\end{enumerate}
+Then the function
+\[
+ F(z) = \int_I f(t,z)\,dt
+\]
+is holomorphic on $U$, and its derivative is given by differentiating under
+the integral sign:
+\begin{equation}\label{eq:diff-under-int}
+ F'(z) = \int_I \frac{\partial}{\partial z} f(t,z)\,dt.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a point $z_0\in U$ and choose $r>0$ small enough that the closed disc
+$\overline{D}=\overline{D(z_0,r)}$ lies inside $U$. Let $\gamma=\partial D$
+be its boundary circle oriented counterclockwise.
+
+\begin{lecturefigure}
+\begin{tikzpicture}[>=stealth,font=\small,
+ midarrow/.style={postaction={decorate},decoration={markings,mark=at position .35 with {\arrow{>}}}}]
+ % Domain U
+ \fill[lightblue!70] plot[smooth cycle,tension=0.8] coordinates
+  {(-2.1,-0.4) (-1.3,1.15) (0.7,1.35) (2.3,0.45) (1.9,-1.0) (-0.4,-1.2)};
+ \draw[courseblue,thick] plot[smooth cycle,tension=0.8] coordinates
+  {(-2.1,-0.4) (-1.3,1.15) (0.7,1.35) (2.3,0.45) (1.9,-1.0) (-0.4,-1.2)};
+ \node[courseblue] at (-1.35,0.42) {$U$};
+ % Disc D with boundary gamma
+ \fill[white,fill opacity=0.75] (0.15,0.05) circle (0.78);
+ \draw[cayleyorange,very thick,midarrow] (0.15,0.05) circle (0.78);
+ \node[cayleyorange,above left] at (-0.38,0.62) {$\gamma$};
+ \node[darkgray,font=\footnotesize] at (0.58,0.42) {$D$};
+ \fill[cayleyred] (0.02,-0.12) circle (1.5pt) node[right,font=\footnotesize,text=cayleyred] {$z$};
+\end{tikzpicture}
+
+{\small Applying Cauchy's integral formula on $\gamma=\partial D\subset U$
+to each integrand $f(t,\cdot)$.}
+\end{lecturefigure}
+
+\textbf{Step 1: Reduction to compact intervals $I_n$.}
+Choose an increasing sequence of compact subintervals
+$I_1\subseteq I_2\subseteq\cdots\subset I$ exhausting $I$ (for instance,
+$I_n=[1/n,n]$ when $I=(0,\infty)$, or $I_n=[0,n]$ when $I=[0,\infty)$), and
+define
+\[
+ F_n(z) = \int_{I_n} f(t,z)\,dt.
+\]
+For each $t\in I_n$ and every $z\in D$, hypothesis~(ii) and Cauchy's
+integral formula give
+\[
+ f(t,z) = \frac{1}{2\pi i}\int_{\gamma}\frac{f(t,\zeta)}{\zeta-z}\,d\zeta.
+\]
+Integrating both sides over $I_n$, we obtain
+\[
+ F_n(z) = \frac{1}{2\pi i}\int_{I_n}
+          \left(\int_{\gamma}\frac{f(t,\zeta)}{\zeta-z}\,d\zeta\right)dt.
+\]
+For fixed $z\in D$, the integrand $(t,\zeta)\mapsto f(t,\zeta)/(\zeta-z)$ is
+continuous on the compact set $I_n\times\gamma$, so we may interchange the
+order of integration:
+\begin{equation}\label{eq:Fn-cif}
+ F_n(z) = \frac{1}{2\pi i}\int_{\gamma}
+          \frac{1}{\zeta-z}\left(\int_{I_n} f(t,\zeta)\,dt\right)d\zeta
+        = \frac{1}{2\pi i}\int_{\gamma}\frac{F_n(\zeta)}{\zeta-z}\,d\zeta.
+\end{equation}
+
+\textbf{Step 2: Passing to the limit $n\to\infty$.}
+Because $\gamma$ is a compact subset of $U$, hypothesis~(i) implies that
+$F_n(\zeta)\to F(\zeta)$ uniformly for $\zeta\in\gamma$. Since each $F_n$
+is continuous on $\gamma$ (as $f$ is uniformly continuous on the compact
+set $I_n\times\gamma$), the uniform limit $F$ is also continuous on
+$\gamma$. Moreover, for any fixed $z\in D$, $|\zeta-z|\geq r-|z-z_0|>0$ on
+$\gamma$, so $\frac{F_n(\zeta)}{\zeta-z}\to\frac{F(\zeta)}{\zeta-z}$
+uniformly on $\gamma$. Letting $n\to\infty$ in \eqref{eq:Fn-cif} therefore
+gives the Cauchy integral representation
+\[
+ F(z) = \frac{1}{2\pi i}\int_{\gamma}\frac{F(\zeta)}{\zeta-z}\,d\zeta
+ \qquad (z\in D).
+\]
+Just as in Lecture~20 (expanding $\frac{1}{\zeta-z}$ as a geometric power
+series about $z_0$), this representation shows that $F$ is analytic---hence
+holomorphic---on $D$, and its derivative is
+\[
+ F'(z) = \frac{1}{2\pi i}\int_{\gamma}\frac{F(\zeta)}{(\zeta-z)^2}\,d\zeta
+ \qquad (z\in D).
+\]
+Since $z_0\in U$ was arbitrary, $F$ is holomorphic on all of $U$.
+
+\textbf{Step 3: Differentiating under the integral sign.}
+Fix $z\in D$. For any compact subinterval $J\subseteq I$, Cauchy's formula
+for the first derivative and the same interchange as in Step~1 give
+\[
+ \int_J \frac{\partial}{\partial z}f(t,z)\,dt
+ =\frac{1}{2\pi i}\int_\gamma
+ \frac{\int_J f(t,\zeta)\,dt}{(\zeta-z)^2}\,d\zeta.
+\]
+By the ML estimate, the absolute value of this integral is bounded by
+\[
+ \frac{r}{(r-|z-z_0|)^2}
+ \sup_{\zeta\in\gamma}\left|\int_J f(t,\zeta)\,dt\right|.
+\]
+Hypothesis~(i) makes this bound arbitrarily small for $J$ sufficiently
+far into either tail. Thus the derivative integral converges by the
+improper Cauchy criterion. Taking $J=I_n$ above and using uniform
+convergence of $F_n$ on $\gamma$ gives
+\[
+ \int_I \frac{\partial}{\partial z}f(t,z)\,dt
+ =\frac{1}{2\pi i}\int_\gamma\frac{F(\zeta)}{(\zeta-z)^2}\,d\zeta
+ = F'(z).
+\]
+\end{proof}
+
+
+% Source: handwritten Lecture 30, Nov. 30, pp. 2--4.
+\section{The Gamma function}\label{sec:gamma-function}
+
+We now apply Lemma~\ref{lem:hol-integral} to define and study the Gamma
+function.
+
+\begin{definition}[The Gamma function]
+For $s\in\C$ with $\Real s > 0$, the \emph{Gamma function} is defined by
+\[
+ \Gamma(s) = \int_0^{\infty} e^{-t}\,t^s\,\frac{dt}{t}
+           = \int_0^{\infty} e^{-t}\,t^{s-1}\,dt,
+\]
+where $t^s = e^{s\log t}$ uses the real logarithm for $t>0$.
+\end{definition}
+
+\begin{proposition}[Holomorphicity of $\Gamma(s)$]\label{prop:gamma-hol}
+The Gamma function $\Gamma(s)$ is holomorphic on the right half-plane
+$U=\{s\in\C:\Real s > 0\}$.
+\end{proposition}
+
+\begin{proof}
+Set $I=(0,\infty)$ and $f(t,s)=e^{-t}t^{s-1}=e^{-t}e^{(s-1)\log t}$ on
+$I\times U$. Then $f$ is continuous on $I\times U$, and for each fixed
+$t>0$ the function $s\mapsto e^{-t}e^{(s-1)\log t}$ is entire (hence
+holomorphic on $U$).
+
+To verify condition~(i) of Lemma~\ref{lem:hol-integral}, let $K\subseteq U$
+be compact. Since $\Real s$ is continuous and strictly positive on $K$,
+there exist constants $0<\sigma_1\leq\sigma_2<\infty$ such that
+\[
+ \sigma_1 \leq \Real s \leq \sigma_2 \qquad \text{for all } s\in K.
+\]
+For every $t>0$ and $s\in K$, we have $|f(t,s)|=e^{-t}t^{\Real s-1}$. We
+control both endpoints of $I=(0,\infty)$ uniformly on $K$:
+\begin{itemize}
+ \item \textbf{Near $t=0$ ($0<t\leq 1$):} Since $t\leq 1$ and
+       $\Real s-1\geq\sigma_1-1$, we have $t^{\Real s-1}\leq t^{\sigma_1-1}$
+       and $e^{-t}\leq 1$. Thus for $0<\delta_1<\delta_2\leq 1$ and all
+       $s\in K$,
+       \[
+        \int_{\delta_1}^{\delta_2} |e^{-t}t^{s-1}|\,dt
+        \leq \int_0^{\delta_2} t^{\sigma_1-1}\,dt
+        = \frac{\delta_2^{\sigma_1}}{\sigma_1}
+        \xrightarrow[\delta_2\to 0^+]{} 0,
+       \]
+       since $\sigma_1>0$.
+ \item \textbf{Near $t=\infty$ ($t\geq 1$):} Since $t\geq 1$ and
+       $\Real s-1\leq\sigma_2-1$, we have $t^{\Real s-1}\leq t^{\sigma_2-1}$,
+       so $|f(t,s)|\leq e^{-t}t^{\sigma_2-1}$. Because
+       $e^{-t/2}t^{\sigma_2-1}\to 0$ as $t\to\infty$, there is a constant
+       $M>0$ (depending only on $\sigma_2$) such that
+       $e^{-t}t^{\sigma_2-1}\leq M e^{-t/2}$ for all $t\geq 1$. Hence for
+       $B_2>B_1\geq 1$ and all $s\in K$,
+       \[
+        \int_{B_1}^{B_2} |e^{-t}t^{s-1}|\,dt
+        \leq M\int_{B_1}^{\infty} e^{-t/2}\,dt
+        = 2M e^{-B_1/2}
+        \xrightarrow[B_1\to\infty]{} 0.
+       \]
+\end{itemize}
+These bounds give absolute convergence for each $s\in U$ and uniform
+convergence on each compact $K\subseteq U$. By
+Lemma~\ref{lem:hol-integral}, $\Gamma$ is holomorphic on $U$.
+\end{proof}
+
+Next we derive the fundamental functional equation of $\Gamma(s)$, which
+shows that $\Gamma$ interpolates the factorial function.
+
+\begin{proposition}[Functional equation and factorial values]\label{prop:gamma-func-eq}
+Let $s\in\C$ satisfy $\Real s > 0$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item $\Gamma(s+1) = s\,\Gamma(s)$.
+ \item More generally, for every integer $n\geq 0$,
+       \begin{equation}\label{eq:gamma-iterated}
+        \boxed{\displaystyle
+         \Gamma(s+n+1) = s(s+1)\cdots(s+n)\,\Gamma(s).}
+       \end{equation}
+ \item For every integer $n\geq 0$, $\Gamma(n+1) = n!$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textbf{(1)} Fix $s$ with $\Real s > 0$ (in particular $s\neq 0$). For
+$0<\varepsilon<B<\infty$, integrate by parts in
+$\int_{\varepsilon}^{B} e^{-t}t^{s-1}\,dt$ with $u=e^{-t}$
+($du=-e^{-t}\,dt$) and $dv=t^{s-1}\,dt$ ($v=t^s/s$):
+\[
+ \int_{\varepsilon}^{B} e^{-t}t^{s-1}\,dt
+ = \left[e^{-t}\frac{t^s}{s}\right]_{\varepsilon}^{B}
+ + \frac{1}{s}\int_{\varepsilon}^{B} e^{-t}t^s\,dt.
+\]
+Since $\Real s > 0$, we have
+$|e^{-B}B^s| = e^{-B}B^{\Real s}\to 0$ as $B\to\infty$, and
+$|e^{-\varepsilon}\varepsilon^s| = e^{-\varepsilon}\varepsilon^{\Real s}\to 0$
+as $\varepsilon\to 0^+$. Letting $\varepsilon\to 0^+$ and $B\to\infty$
+gives $\Gamma(s)=\frac{1}{s}\Gamma(s+1)$, i.e., $s\,\Gamma(s)=\Gamma(s+1)$.
+
+\textbf{(2)} We argue by induction on $n\geq 0$. For $n=0$,
+\eqref{eq:gamma-iterated} is simply $\Gamma(s+1)=s\,\Gamma(s)$, proved in
+part~(1). Assuming \eqref{eq:gamma-iterated} holds for $n-1$ (with
+$n\geq 1$), applying
+part~(1) with $s+n$ in place of $s$ gives
+\[
+ \Gamma(s+n+1) = (s+n)\,\Gamma(s+n)
+ = s(s+1)\cdots(s+n)\,\Gamma(s).
+\]
+
+\textbf{(3)} Direct integration gives
+\[
+ \Gamma(1) = \int_0^{\infty} e^{-t}\,dt
+           = \Bigl[-e^{-t}\Bigr]_0^{\infty} = 1 = 0!.
+\]
+For any integer $n\geq 1$, setting $s=1$ in \eqref{eq:gamma-iterated} with
+$n-1$ in place of $n$ yields
+\[
+ \Gamma(n+1) = 1\cdot 2\cdots n\cdot\Gamma(1) = n!. \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Looking ahead: analytic continuation of $\Gamma$ and $\zeta$]
+Rewriting Proposition~\ref{prop:gamma-func-eq}(1) as
+$\Gamma(s)=\Gamma(s+1)/s$ allows us to extend $\Gamma(s)$ step by step to
+the left of $\Real s = 0$. In Section~\ref{sec:gamma-continuation} we will
+show that $\Gamma(s)$ continues to a meromorphic function on all of $\C$
+with simple poles at $s=0,-1,-2,\dots$. In Lecture~33 we will prove the
+Mellin transform identity (Theorem~3.1 of Lecture~31) and use the theta
+inversion formula to obtain the analytic continuation and functional
+equation of $\zeta(s)$.
+\end{remark}
+
+
+% Source: handwritten Lecture 31, Dec. 2, pp. 1--7.
+\section{Analytic continuation}\label{sec:analytic-continuation}
+
+The Riemann zeta function $\zeta(s)$ from Lecture~31 and the Gamma function
+$\Gamma(s)$ from Section~\ref{sec:gamma-function} were initially defined only
+on the right half-planes $\{\Real s > 1\}$ and $\{\Real s > 0\}$,
+respectively. We now make precise what it means to extend such a function
+to all of $\C$.
 
 \begin{definition}[Analytic continuation as a meromorphic function]
 Let $a\in\R$, and let $f(z)$ be a holomorphic function on the right
@@ -211,9 +500,8 @@ $\{\Real z > a\}$ to a meromorphic function $g$ on $\C$.}
 \begin{remark}[Key properties of analytic continuation]
 \leavevmode
 \begin{enumerate}[label=\textup{(\arabic*)}]
- \item \textbf{Poles are allowed:} An analytic continuation as above need
-       not be holomorphic everywhere on $\C$; it is only required to be
-       meromorphic, so it may have isolated poles in $\{\Real z \leq a\}$.
+ \item \textbf{Poles are allowed.} A meromorphic continuation may have
+       isolated poles in $\{\Real z\leq a\}$.
  \item \textbf{Uniqueness:} If $g_1$ and $g_2$ are two meromorphic
        continuations of $f$ to $\C$, then $g_1=g_2$ everywhere on $\C$.
        Indeed, $g_1-g_2$ is meromorphic on $\C$ and vanishes identically on
@@ -235,11 +523,9 @@ $\{\Real z > a\}$ to a meromorphic function $g$ on $\C$.}
 \end{example}
 
 \begin{warning}
-Knowing that $\zeta(s)$ continues meromorphically to $\C\setminus\{1\}$
-does \emph{not} mean that $\zeta(s)=\sum_{n=1}^{\infty} n^{-s}$ holds for
-all $s\in\C\setminus\{1\}$. The Dirichlet series diverges whenever
-$\Real s\leq 1$; analytic continuation produces a different expression on
-$\C$ that coincides with the series on $\{\Real s > 1\}$.
+The Dirichlet series represents $\zeta(s)$ on $\{\Real s>1\}$. On
+$\{\Real s\leq 1\}$ the series diverges, while the meromorphic continuation
+is holomorphic there away from its pole at $s=1$.
 \end{warning}
 
 Our plan for this lecture and the next is twofold:
@@ -316,17 +602,19 @@ gives \eqref{eq:euler-product}.
 In fact, the finite-product identity above already implies that there are
 infinitely many primes: if $\{p_1,\dots,p_N\}$ were the set of \emph{all}
 primes, then $S_N=\Z_{\geq 1}$ and for every real $s>1$ we would have
-$\sum_{n=1}^{\infty} n^{-s} = \prod_{j=1}^{N}(1-p_j^{-s})^{-1}$. Letting
-$s\to 1^+$, the right-hand side approaches the finite number
-$\prod_{j=1}^{N}(1-p_j^{-1})^{-1}$, whereas the left-hand side diverges to
-$+\infty$ (since the harmonic series diverges), a contradiction.
+$\sum_{n=1}^{\infty} n^{-s} = \prod_{j=1}^{N}(1-p_j^{-s})^{-1}$. As
+$s\to 1^+$, the product tends to the finite number
+$\prod_{j=1}^{N}(1-p_j^{-1})^{-1}$. But for any $M\geq 1$, the sum is
+bounded below by $\sum_{n=1}^{M}n^{-s}$, which tends to
+$\sum_{n=1}^{M}1/n$. These lower bounds grow without bound as $M\to\infty$,
+giving a contradiction.
 \end{remark}
 
 We can ask much more than whether there are infinitely many primes: how
 densely are they distributed?
 
 \begin{definition}[Prime counting function]
-For any positive real number $x>0$, let
+For any real number $x>0$, let
 \[
  \pi(x) = \#\{\text{primes } p \leq x\}
 \]
@@ -357,32 +645,25 @@ The meromorphic continuation of $\zeta(s)$ has \emph{no zeros} on the line
 $\Real s = 1$.
 \end{fact}
 
-In fact, the Prime Number Theorem is closely tied to this nonvanishing
-property:
-\[
- \text{Prime Number Theorem}
- \quad\Longleftrightarrow\quad
- \zeta(s) \text{ does not vanish on } \Real s = 1.
-\]
-We will prove in Lecture~33 that $\zeta(1+it)\neq 0$ for all $t\neq 0$, and
-outline how this leads to the Prime Number Theorem.
+This nonvanishing property is equivalent to the Prime Number Theorem.
+In Lecture~33 we will prove that $\zeta(1+it)\neq 0$ for all real $t\neq 0$
+and outline how this implies the Prime Number Theorem.
 
-Going a step further, write
+To study the error in the prime-counting approximation, compare $\pi(x)$
+with the logarithmic integral
 \[
- \pi(x) = \frac{x}{\log x} + E(x),
+ \operatorname{Li}(x)=\int_2^x\frac{dt}{\log t}
+ \sim \frac{x}{\log x}\qquad(x\to\infty).
 \]
-where $E(x)$ is the error term (more precisely, one compares $\pi(x)$ with
-$\operatorname{Li}(x)=\int_2^x \frac{dt}{\log t}\sim \frac{x}{\log x}$).
-Asking whether the error term is as small as probabilistic heuristics
-predict is equivalent to the most famous open problem in mathematics:
 
 \begin{remark}[The Riemann Hypothesis]
-The \emph{Riemann Hypothesis} asserts that the only zeros of $\zeta(s)$
-inside the \emph{critical strip} $0\leq\Real s\leq 1$ lie on the
-\emph{critical line} $\Real s = \tfrac12$. Roughly speaking, the farther
-to the left of $\Real s = 1$ we know $\zeta(s)$ is zero-free, the sharper
-the error bound on $\pi(x)$; the Riemann Hypothesis corresponds to the
-optimal square-root error bound.
+The \emph{Riemann Hypothesis} asserts that every nontrivial zero of $\zeta(s)$
+lies on the \emph{critical line} $\Real s=\tfrac12$. Under this hypothesis,
+the prime-counting error satisfies
+\[
+ \pi(x)-\operatorname{Li}(x)=O\bigl(\sqrt{x}\log x\bigr)
+ \qquad(x\to\infty).
+\]
 \end{remark}
 
 \begin{lecturefigure}
@@ -414,9 +695,8 @@ all zeros in the strip on $\Real s=\tfrac12$.}
 \section{Morera's theorem and parameter-dependent integrals}
 
 Before continuing $\Gamma(s)$ and $\zeta(s)$, let us revisit the
-holomorphicity of parameter-dependent integrals from Lecture~31 using
-\emph{Morera's theorem} (Lecture~21), which gives a very direct and
-transparent proof.
+holomorphicity of parameter-dependent integrals from
+Section~\ref{sec:hol-integrals} using \emph{Morera's theorem} (Lecture~21).
 
 \begin{proposition}[Holomorphicity on a finite interval]\label{prop:finite-int-hol}
 Let $I=[a,b]\subset\R$ be a finite closed interval, let $U\subseteq\C$ be
@@ -434,9 +714,9 @@ Fix any open disc $D$ with $\overline{D}\subset U$. Since $I\times\overline{D}$
 is compact, $f$ is uniformly continuous there, which implies that $F$ is
 continuous on $D$.
 
-Recall Morera's theorem (Lecture~21): a continuous function $F$ on a disc
-$D$ is holomorphic on $D$ if $\int_{\partial R} F(z)\,dz = 0$ for every
-closed rectangle $R\subset D$.
+By Morera's theorem (Lecture~21), it suffices to show
+$\int_{\partial R}F(z)\,dz=0$ for every closed rectangle $R\subset D$ with
+sides parallel to the axes.
 
 \begin{lecturefigure}
 \begin{minipage}{\linewidth}\centering
@@ -466,7 +746,7 @@ via Morera's theorem on rectangles $R\subset D$.}
 \end{minipage}
 \end{lecturefigure}
 
-Let $R\subset D$ be any closed rectangle. Since $(t,z)\mapsto f(t,z)$ is
+Fix such a rectangle $R$. Since $(t,z)\mapsto f(t,z)$ is
 continuous on the compact set $I\times\partial R$, we may interchange the
 order of integration:
 \[
@@ -475,25 +755,22 @@ order of integration:
  = \int_I \left(\int_{\partial R} f(t,z)\,dz\right)dt.
 \]
 For each fixed $t\in I$, the function $z\mapsto f(t,z)$ is holomorphic on
-$D$, so Cauchy's theorem gives $\int_{\partial R} f(t,z)\,dz = 0$.
-Therefore $\int_{\partial R} F(z)\,dz = 0$ for every rectangle $R\subset D$.
-By Morera's theorem, $F$ is holomorphic on $D$; since $D\subset U$ was
-arbitrary, $F$ is holomorphic on $U$.
+$D$, so Cauchy--Goursat gives $\int_{\partial R} f(t,z)\,dz = 0$.
+Thus Morera's theorem gives holomorphicity on $D$. Such discs cover $U$,
+so $F$ is holomorphic on $U$.
 \end{proof}
 
 \textbf{Applying this to $\Gamma(s)$.}
-For $\Gamma(s)=\int_0^{\infty} e^{-t}t^{s}\,\frac{dt}{t}$ on
-$U=\{s\in\C:\Real s > 0\}$, the interval $I=(0,\infty)$ is infinite (and
-open at $0$, where $t^{s-1}$ blows up when $0<\Real s < 1$). To bridge from
-Proposition~\ref{prop:finite-int-hol} to $(0,\infty)$, approximate $\Gamma$
-using the compact subintervals $I_n=[1/n, n]$ ($n\geq 1$):
+On $U=\{s\in\C:\Real s>0\}$, truncate the Gamma integral at both endpoints
+using the compact intervals $I_n=[1/n,n]$ ($n\geq 1$):
 \[
  F_n(s) = \int_{1/n}^{n} e^{-t}t^{s}\,\frac{dt}{t}.
 \]
 By Proposition~\ref{prop:finite-int-hol}, each $F_n$ is holomorphic on $U$.
-In Lecture~31 (Proposition~4.2), we proved that $F_n\to\Gamma$ uniformly on
-every compact subset of $U$. In particular, for any closed rectangle $R$ in
-a disc $D\subset U$, uniform convergence on $\partial R$ gives
+The tail estimates in the proof of Proposition~\ref{prop:gamma-hol} give
+$F_n\to\Gamma$ uniformly on compact subsets of $U$, so $\Gamma$ is continuous
+there. For every closed rectangle $R\subset U$ with sides parallel to the
+axes, uniform convergence on $\partial R$ gives
 \[
  \int_{\partial R}\Gamma(s)\,ds
  = \lim_{n\to\infty}\int_{\partial R} F_n(s)\,ds = 0,
@@ -502,10 +779,10 @@ and Morera's theorem again confirms that $\Gamma(s)$ is holomorphic for
 $\Real s > 0$.
 
 
-\section{Analytic continuation of the Gamma function}
+\section{Analytic continuation of the Gamma function}\label{sec:gamma-continuation}
 
-Recall from Lecture~31 (Proposition~4.3) that for $\Real s > 0$, $\Gamma(s)$
-satisfies the functional equation
+Recall from Proposition~\ref{prop:gamma-func-eq} that for $\Real s > 0$,
+$\Gamma(s)$ satisfies the functional equation
 \begin{equation}\label{eq:gamma-shift}
  s\,\Gamma(s) = \Gamma(s+1),
 \end{equation}
@@ -513,8 +790,8 @@ and by induction, for every integer $n\geq 0$,
 \begin{equation}\label{eq:gamma-iter}
  s(s+1)\cdots(s+n)\,\Gamma(s) = \Gamma(s+n+1).
 \end{equation}
-We can use \eqref{eq:gamma-shift} directly to push the domain of
-$\Gamma(s)$ to the left, strip by strip!
+We use \eqref{eq:gamma-shift} to extend $\Gamma(s)$ to the left,
+strip by strip.
 
 \begin{theorem}[Meromorphic continuation of $\Gamma(s)$]\label{thm:gamma-cont}
 The Gamma function $\Gamma(s)$ extends uniquely to a meromorphic function
@@ -530,9 +807,8 @@ functions on $\C$.
 
 \begin{proof}
 First consider any $z\in\C$ with $-1 < \Real z \leq 0$ and $z\neq 0$. Then
-$0 < \Real(z+1) \leq 1$, so $\Gamma(z+1)$ is already defined and
-holomorphic! On the other hand, if $\Gamma$ is to satisfy
-$z\,\Gamma(z)=\Gamma(z+1)$, we must have
+$0 < \Real(z+1) \leq 1$, so $\Gamma(z+1)$ is already defined. The
+functional equation suggests setting
 \[
  \Gamma(z) = \frac{\Gamma(z+1)}{z}.
 \]
@@ -578,25 +854,28 @@ on the half-plane $\{\Real s > -(n+1)\}$, so setting
  \Gamma(s) = \frac{\Gamma(s+n+1)}{s(s+1)\cdots(s+n)}
  \qquad (\Real s > -(n+1))
 \end{equation}
-defines a meromorphic function on $\{\Real s > -(n+1)\}$. By
-\eqref{eq:gamma-iter}, the formula for $n+1$ agrees with the formula for
-$n$ on $\{\Real s > -(n+1)\}$ (and both agree with the integral definition
-on $\{\Real s > 0\}$). As $n$ ranges over all nonnegative integers, the
+defines a meromorphic function on $\{\Real s > -(n+1)\}$. On that
+half-plane, $\Real(s+n+1)>0$, so \eqref{eq:gamma-shift} gives
+$\Gamma(s+n+2)=(s+n+1)\Gamma(s+n+1)$. Cancelling the corresponding factor
+shows that the formula for $n+1$ agrees with the formula for $n$ on their
+overlap. By \eqref{eq:gamma-iter}, both agree with the integral definition
+on $\{\Real s>0\}$. As $n$ ranges over all nonnegative integers, the
 half-planes $\{\Real s > -(n+1)\}$ cover all of $\C$, producing a
-meromorphic continuation of $\Gamma$ to $\C$ (unique by Section~1).
+meromorphic continuation of $\Gamma$ to $\C$ (unique by
+Section~\ref{sec:analytic-continuation}).
 
 From \eqref{eq:gamma-ext-n}, the only possible poles in
 $\{\Real s > -(n+1)\}$ are at $s=0,-1,\dots,-n$, each of order at most $1$.
-At $s=-n$, the residue is
+For $n\geq 1$, the residue at $s=-n$ is
 \[
  \operatorname{Res}_{s=-n}\Gamma(s)
  = \lim_{s\to -n} (s+n)\,\frac{\Gamma(s+n+1)}{s(s+1)\cdots(s+n)}
  = \frac{\Gamma(1)}{(-n)(-n+1)\cdots(-1)}
  = \frac{(-1)^n}{n!} \neq 0,
 \]
-confirming that every nonpositive integer $s=-n$ is indeed a simple pole.
-Finally, the functional equation $s\,\Gamma(s)=\Gamma(s+1)$ holds for all
-$s\in\C$ (outside poles) by uniqueness of analytic continuation.
+This is nonzero, and the case $n=0$ was established above. Finally, the
+two meromorphic functions $s\,\Gamma(s)$ and $\Gamma(s+1)$ agree on
+$\{\Real s>0\}$, so uniqueness gives their equality on $\C$.
 \end{proof}
 
 To conclude our study of $\Gamma(s)$ for now, we record one more classical
@@ -619,7 +898,8 @@ $\Gamma(s)$ has no zeros anywhere in $\C$.
 \end{corollary}
 
 \begin{proof}
-Rearranging Euler's reflection formula \eqref{eq:reflection} gives
+For $s\notin\Z$, both Gamma factors in \eqref{eq:reflection} are finite
+and their product is nonzero. Dividing by $\Gamma(s)$ gives
 \[
  \frac{1}{\Gamma(s)} = \Gamma(1-s)\cdot\frac{\sin(\pi s)}{\pi}.
 \]
@@ -634,15 +914,12 @@ Examine the two factors on the right-hand side:
 \end{itemize}
 At each positive integer $s=1,2,3,\dots$, the simple pole of $\Gamma(1-s)$
 cancels the simple zero of $\sin(\pi s)$, so the product has a removable
-singularity there with nonzero value (namely $1/\Gamma(n)=1/(n-1)!$). Hence
-$1/\Gamma(s)$ has \emph{no poles} anywhere in $\C$, and is therefore entire.
+singularity there with nonzero value $1/\Gamma(n)=1/(n-1)!$.
+The product therefore gives an entire extension of $1/\Gamma(s)$.
 
-Moreover, $\Gamma(1-s)$ cannot vanish at any $s\notin\Z$ (otherwise
-$\Gamma(s)\Gamma(1-s)=0$, contradicting $\pi/\sin(\pi s)\neq 0$), and at
-each nonpositive integer $s=-n$ ($n\geq 0$) we have
-$\Gamma(1-s)=\Gamma(n+1)=n!\neq 0$. Thus the zeros of $1/\Gamma(s)$ are
-precisely the remaining simple zeros of $\sin(\pi s)$, namely
-$s=0,-1,-2,-3,\dots$.
+At each nonpositive integer $s=-n$, the Gamma factor is
+$\Gamma(1-s)=\Gamma(n+1)=n!\neq 0$. Hence the simple zeros of $\sin(\pi s)$
+at $s=0,-1,-2,\dots$ give all the zeros of the extension.
 \end{proof}
 
 \end{document}
