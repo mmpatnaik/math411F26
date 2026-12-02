@@ -170,10 +170,165 @@
 \vspace{0.45em}
 
 % Source: handwritten Lecture 32, Dec. 5, pp. 1--4.
+\section{The Euler product, primes, and the Prime Number Theorem}\label{sec:euler-primes}
+
+Why does $\zeta(s)$ tell us anything about prime numbers? The link is an
+identity discovered by Euler that expresses $\zeta(s)$ as an infinite
+product indexed by all prime numbers.
+
+\begin{theorem}[Euler product formula]\label{thm:euler-product}
+For every $s\in\C$ with $\Real s > 1$,
+\begin{equation}\label{eq:euler-product}
+ \boxed{\displaystyle
+  \zeta(s) = \prod_{p\text{ prime}} \frac{1}{1-p^{-s}}.}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix $s\in\C$ with $\sigma=\Real s > 1$. For every prime $p$, we have
+$|p^{-s}|=p^{-\sigma}<1$, so the geometric series formula
+$(1-x)^{-1}=\sum_{k=0}^{\infty} x^k$ ($|x|<1$) gives
+\[
+ \frac{1}{1-p^{-s}}
+ = 1 + p^{-s} + (p^2)^{-s} + (p^3)^{-s} + \cdots
+ = \sum_{k=0}^{\infty} (p^k)^{-s},
+\]
+with absolute convergence.
+
+Let $p_1 < p_2 < p_3 < \cdots$ list all primes in increasing order. For any
+integer $N\geq 1$, multiply the absolutely convergent geometric series for
+the first $N$ primes:
+\begin{align*}
+ \prod_{j=1}^{N}\frac{1}{1-p_j^{-s}}
+ &= \bigl(1 + p_1^{-s} + p_1^{-2s} + \cdots\bigr)
+    \bigl(1 + p_2^{-s} + p_2^{-2s} + \cdots\bigr)
+    \cdots
+    \bigl(1 + p_N^{-s} + p_N^{-2s} + \cdots\bigr) \\
+ &= \sum_{a_1,\dots,a_N \geq 0}
+    \bigl(p_1^{a_1} p_2^{a_2}\cdots p_N^{a_N}\bigr)^{-s}.
+\end{align*}
+By the Fundamental Theorem of Arithmetic, every positive integer $n$ factors
+uniquely as a product of prime powers. Hence as $(a_1,\dots,a_N)$ runs over
+all $N$-tuples of nonnegative integers, the products
+$p_1^{a_1}\cdots p_N^{a_N}$ hit each positive integer in the set
+\[
+ S_N = \{n\in\Z_{\geq 1} : \text{every prime factor of } n \text{ belongs to }
+        \{p_1,\dots,p_N\}\}
+\]
+\emph{exactly once}. Therefore,
+\[
+ \prod_{j=1}^{N}\frac{1}{1-p_j^{-s}} = \sum_{n\in S_N}\frac{1}{n^s}.
+\]
+Notice that every integer $n$ with $1\leq n\leq p_N$ has all its prime
+factors $\leq p_N$, so $\{1,2,\dots,p_N\}\subseteq S_N$. Consequently,
+\[
+ \left|\zeta(s) - \prod_{j=1}^{N}\frac{1}{1-p_j^{-s}}\right|
+ = \left|\sum_{n\notin S_N}\frac{1}{n^s}\right|
+ \leq \sum_{n > p_N}\frac{1}{n^{\sigma}} \xrightarrow[N\to\infty]{} 0,
+\]
+because $\sum_{n=1}^{\infty} n^{-\sigma} < \infty$ for $\sigma > 1$ and
+$p_N\to\infty$ (there are infinitely many primes). Taking $N\to\infty$
+gives \eqref{eq:euler-product}.
+\end{proof}
+
+\begin{remark}[Euler's proof that there are infinitely many primes]
+In fact, the finite-product identity above already implies that there are
+infinitely many primes: if $\{p_1,\dots,p_N\}$ were the set of \emph{all}
+primes, then $S_N=\Z_{\geq 1}$ and for every real $s>1$ we would have
+$\sum_{n=1}^{\infty} n^{-s} = \prod_{j=1}^{N}(1-p_j^{-s})^{-1}$. As
+$s\to 1^+$, the product tends to the finite number
+$\prod_{j=1}^{N}(1-p_j^{-1})^{-1}$. But for any $M\geq 1$, the sum is
+bounded below by $\sum_{n=1}^{M}n^{-s}$, which tends to
+$\sum_{n=1}^{M}1/n$. These lower bounds grow without bound as $M\to\infty$,
+giving a contradiction.
+\end{remark}
+
+We can ask much more than whether there are infinitely many primes: how
+densely are they distributed?
+
+\begin{definition}[Prime counting function]
+For any real number $x>0$, let
+\[
+ \pi(x) = \#\{\text{primes } p \leq x\}
+\]
+denote the number of primes not exceeding $x$.
+\end{definition}
+
+The asymptotic growth of $\pi(x)$ is described by one of the landmark
+theorems of nineteenth-century mathematics, proved independently in 1896 by
+Hadamard and de la Vall\'ee Poussin using complex analysis.
+
+\begin{theorem}[Prime Number Theorem, 1896]
+As $x\to\infty$,
+\[
+ \boxed{\displaystyle
+  \pi(x) \sim \frac{x}{\log x},
+  \qquad\text{meaning}\qquad
+  \lim_{x\to\infty}\frac{\pi(x)}{x/\log x} = 1.}
+\]
+\end{theorem}
+
+How does analytic continuation of $\zeta(s)$ enter the picture? Assume that
+$\zeta(s)$ has been meromorphically continued to $\C$ with its only pole at
+$s=1$. Then $\zeta(s)$ is defined and holomorphic everywhere along the
+vertical line $\Real s = 1$ except at $s=1$ itself.
+
+\begin{fact}
+The meromorphic continuation of $\zeta(s)$ has \emph{no zeros} on the line
+$\Real s = 1$.
+\end{fact}
+
+This nonvanishing property is equivalent to the Prime Number Theorem.
+Later in this lecture we will prove that $\zeta(1+it)\neq 0$ for all real $t\neq 0$
+and outline how this implies the Prime Number Theorem.
+
+To study the error in the prime-counting approximation, compare $\pi(x)$
+with the logarithmic integral
+\[
+ \operatorname{Li}(x)=\int_2^x\frac{dt}{\log t}
+ \sim \frac{x}{\log x}\qquad(x\to\infty).
+\]
+
+\begin{remark}[The Riemann Hypothesis]
+The \emph{Riemann Hypothesis} asserts that every nontrivial zero of $\zeta(s)$
+lies on the \emph{critical line} $\Real s=\tfrac12$. Under this hypothesis,
+the prime-counting error satisfies
+\[
+ \pi(x)-\operatorname{Li}(x)=O\bigl(\sqrt{x}\log x\bigr)
+ \qquad(x\to\infty).
+\]
+\end{remark}
+
+\begin{lecturefigure}
+\begin{tikzpicture}[>=stealth,font=\small]
+ \fill[lightorange!70] (0,-1.35) rectangle (2.2,1.35);
+ \draw[darkgray!70,->] (-0.85,0) -- (3.55,0) node[right,text=darkgray] {$\Real s$};
+ \draw[darkgray!70,thick] (0,-1.35) -- (0,1.35);
+ \draw[cayleyblue,dashed,very thick] (1.1,-1.40) -- (1.1,1.40);
+ \draw[darkgray!70,thick] (2.2,-1.35) -- (2.2,1.35);
+ % Pole at s=1 marked with red x
+ \draw[cayleyred,very thick] (2.2-0.08,-0.08) -- (2.2+0.08,0.08);
+ \draw[cayleyred,very thick] (2.2-0.08,0.08) -- (2.2+0.08,-0.08);
+ % Labels
+ \node[below,font=\scriptsize,text=darkgray] at (0,-1.40) {$0$};
+ \node[below,font=\scriptsize,text=cayleyblue] at (1.1,-1.42) {$\tfrac12$};
+ \node[below,font=\scriptsize,text=darkgray] at (2.2,-1.40) {$1$};
+ \node[above right,font=\scriptsize,text=cayleyred] at (2.26,0.06) {pole at $s=1$};
+ \node[right,font=\scriptsize,text=darkgray,align=left] at (2.35,0.85)
+  {no zeros on\\$\Real s = 1$ (PNT)};
+ \node[above,font=\scriptsize,text=cayleyblue] at (1.1,1.42) {critical line (RH)};
+\end{tikzpicture}
+
+{\small The critical strip $0\leq\Real s\leq 1$: nonvanishing on
+$\Real s=1$ drives the Prime Number Theorem; the Riemann Hypothesis places
+all zeros in the strip on $\Real s=\tfrac12$.}
+\end{lecturefigure}
+
+
 \section{Analytic continuation and functional equation of \texorpdfstring{$\zeta(s)$}{zeta(s)}}
 
 Let us briefly collect the three special functions we have assembled over
-Lectures~31 and~32:
+Lectures~31 and~32 and Section~\ref{sec:euler-primes}:
 \begin{itemize}
  \item \textbf{The theta function:} For $u>0$,
        $\Theta(u)=\sum_{n\in\Z} e^{-\pi n^2 u}$ satisfies the theta
@@ -313,7 +468,7 @@ $M=\max_{s\in K}|\Real s|$. Then for all $s\in K$ and $u\geq 1$,
 \]
 which is integrable on $[1,\infty)$ independently of $s\in K$. Hence the
 integral converges uniformly on every compact $K\subset\C$, and since the
-integrand is entire in $s$ for each fixed $u\geq 1$, Lemma~1.2 of
+integrand is entire in $s$ for each fixed $u\geq 1$, Corollary~1.2 of
 Lecture~32 shows that the integral is an entire function of $s\in\C$.
 
 Therefore, the right-hand side of \eqref{eq:xi-global} provides the
@@ -341,7 +496,7 @@ Solving $\xi(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)$ for $\zeta(s)$ gives
  \zeta(s) = \pi^{s/2}\,\frac{1}{\Gamma(s/2)}\,\xi(s).
 \]
 Here $\pi^{s/2}=e^{(s/2)\log\pi}$ is entire and nonvanishing. By
-Corollary~6.3 of Lecture~32, $\frac{1}{\Gamma(s/2)}$ is entire with simple
+Corollary~4.3 of Lecture~32, $\frac{1}{\Gamma(s/2)}$ is entire with simple
 zeros precisely where $s/2=0,-1,-2,\dots$, i.e., at
 $s=0,-2,-4,-6,\dots$. Meanwhile, by Theorem~\ref{thm:xi-cont}, $\xi(s)$ is
 meromorphic on $\C$ with simple poles only at $s=0$ and $s=1$.
@@ -395,7 +550,7 @@ $s\leftrightarrow 1-s$ across $\Real s=\tfrac12$.}
 % Source: handwritten Lecture 32, Dec. 5, pp. 4--6; Lecture 33, Dec. 7, pp. 1--3.
 \section{Nonvanishing of \texorpdfstring{$\zeta(s)$}{zeta(s)} on the line \texorpdfstring{$\Real s = 1$}{Re s = 1}}
 
-We now prove the key analytic fact announced in Lecture~32, which drives
+We now prove the key analytic fact announced in Section~\ref{sec:euler-primes}, which drives
 the Prime Number Theorem.
 
 \begin{theorem}[Nonvanishing on $\Real s = 1$]\label{thm:nonvanishing}
@@ -408,7 +563,7 @@ trigonometric identity.
 
 \subsection{The logarithm of $\zeta(s)$ for $\Real s > 1$}
 
-Recall from the Euler product (Lecture~32) that
+Recall from the Euler product (Theorem~\ref{thm:euler-product}) that
 $\zeta(s)=\prod_{p}(1-p^{-s})^{-1}$ for $\Real s > 1$. For any $w\in\C$
 with $|w|<1$, the principal branch of the logarithm (branch cut on the
 negative real axis) has the power series expansion

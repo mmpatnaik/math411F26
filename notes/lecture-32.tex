@@ -169,167 +169,268 @@
 \vspace{0.45em}
 
 % Source: handwritten Lecture 30, Nov. 30, pp. 2--4.
-\section{Holomorphicity of parameter-dependent integrals}\label{sec:hol-integrals}
+% Original Section 1 retained below as comments.
+% \section{Holomorphicity of parameter-dependent integrals}\label{sec:hol-integrals}
+%
+% To prepare for the Mellin transform identity from Lecture~31, we investigate
+% the Gamma function $\Gamma(s)=\int_0^{\infty} e^{-t}t^{s-1}\,dt$
+% for $\Real s>0$. To prove that $\Gamma$ is holomorphic, we first ask when
+% an improper integral defines a holomorphic function of a parameter.
+%
+% \begin{definition}[Absolute integrability and uniform convergence]
+% \leavevmode
+% \begin{enumerate}[label=\textup{(\arabic*)}]
+%  \item A continuous function $f:[0,\infty)\to\C$ is \emph{absolutely
+%        integrable} if
+%        \[
+%         \int_0^{\infty} |f(t)|\,dt
+%         = \lim_{B\to\infty}\int_0^{B} |f(t)|\,dt < \infty.
+%        \]
+%  \item Let $U\subseteq\C$ be open and let $f:[0,\infty)\times U\to\C$ be
+%        continuous. The improper integral $\int_0^{\infty}f(t,z)\,dt$
+%        \emph{converges uniformly} on $K\subseteq U$ if for every $\varepsilon>0$
+%        there exists $B_0>0$ (independent of $z\in K$) such that for all
+%        $B_2 > B_1 > B_0$ and all $z\in K$,
+%        \[
+%         \left|\int_{B_1}^{B_2} f(t,z)\,dt\right| < \varepsilon.
+%        \]
+% \end{enumerate}
+% For a general interval $I$ and a continuous function $f:I\times U\to\C$,
+% apply the uniform Cauchy criterion to both tails. For every
+% $\varepsilon>0$ there must be a compact subinterval $J_0\subseteq I$ such
+% that $\bigl|\int_J f(t,z)\,dt\bigr|<\varepsilon$ for all $z\in K$ and all
+% compact subintervals $J$ in either tail, with endpoints allowed at the
+% ends of $J_0$. Once two truncations contain $J_0$, their difference is a
+% sum of at most two signed integrals over such tails. This gives a uniform
+% limit of the truncated integrals $F_n(z)=\int_{I_n}f(t,z)\,dt$ for any
+% increasing exhaustion of $I$ by compact intervals $I_n$. The limit is
+% independent of the exhaustion.
+% \end{definition}
+%
+% \begin{lemma}[Holomorphicity of parameter-dependent integrals]\label{lem:hol-integral}
+% Let $I\subseteq\R$ be an interval (possibly open or unbounded), let
+% $U\subseteq\C$ be open, and let $f:I\times U\to\C$ be continuous. Assume:
+% \begin{enumerate}[label=\textup{(\roman*)}]
+%  \item for each compact subset $K\subseteq U$, the improper integral
+%        $\int_I f(t,z)\,dt$ converges uniformly on $K$.
+%  \item for each fixed $t\in I$, the function $z\mapsto f(t,z)$ is
+%        holomorphic on $U$.
+% \end{enumerate}
+% Then the function
+% \[
+%  F(z) = \int_I f(t,z)\,dt
+% \]
+% is holomorphic on $U$, and its derivative is given by differentiating under
+% the integral sign:
+% \begin{equation}\label{eq:diff-under-int}
+%  F'(z) = \int_I \frac{\partial}{\partial z} f(t,z)\,dt.
+% \end{equation}
+% \end{lemma}
+%
+% \begin{proof}
+% Fix a point $z_0\in U$ and choose $r>0$ small enough that the closed disc
+% $\overline{D}=\overline{D(z_0,r)}$ lies inside $U$. Let $\gamma=\partial D$
+% be its boundary circle oriented counterclockwise.
+%
+% \begin{lecturefigure}
+% \begin{tikzpicture}[>=stealth,font=\small,
+%  midarrow/.style={postaction={decorate},decoration={markings,mark=at position .35 with {\arrow{>}}}}]
+%  % Domain U
+%  \fill[lightblue!70] plot[smooth cycle,tension=0.8] coordinates
+%   {(-2.1,-0.4) (-1.3,1.15) (0.7,1.35) (2.3,0.45) (1.9,-1.0) (-0.4,-1.2)};
+%  \draw[courseblue,thick] plot[smooth cycle,tension=0.8] coordinates
+%   {(-2.1,-0.4) (-1.3,1.15) (0.7,1.35) (2.3,0.45) (1.9,-1.0) (-0.4,-1.2)};
+%  \node[courseblue] at (-1.35,0.42) {$U$};
+%  % Disc D with boundary gamma
+%  \fill[white,fill opacity=0.75] (0.15,0.05) circle (0.78);
+%  \draw[cayleyorange,very thick,midarrow] (0.15,0.05) circle (0.78);
+%  \node[cayleyorange,above left] at (-0.38,0.62) {$\gamma$};
+%  \node[darkgray,font=\footnotesize] at (0.58,0.42) {$D$};
+%  \fill[cayleyred] (0.02,-0.12) circle (1.5pt) node[right,font=\footnotesize,text=cayleyred] {$z$};
+% \end{tikzpicture}
+%
+% {\small Applying Cauchy's integral formula on $\gamma=\partial D\subset U$
+% to each integrand $f(t,\cdot)$.}
+% \end{lecturefigure}
+%
+% \textbf{Step 1: Reduction to compact intervals $I_n$.}
+% Choose an increasing sequence of compact subintervals
+% $I_1\subseteq I_2\subseteq\cdots\subset I$ exhausting $I$ (for instance,
+% $I_n=[1/n,n]$ when $I=(0,\infty)$, or $I_n=[0,n]$ when $I=[0,\infty)$), and
+% define
+% \[
+%  F_n(z) = \int_{I_n} f(t,z)\,dt.
+% \]
+% For each $t\in I_n$ and every $z\in D$, hypothesis~(ii) and Cauchy's
+% integral formula give
+% \[
+%  f(t,z) = \frac{1}{2\pi i}\int_{\gamma}\frac{f(t,\zeta)}{\zeta-z}\,d\zeta.
+% \]
+% Integrating both sides over $I_n$, we obtain
+% \[
+%  F_n(z) = \frac{1}{2\pi i}\int_{I_n}
+%           \left(\int_{\gamma}\frac{f(t,\zeta)}{\zeta-z}\,d\zeta\right)dt.
+% \]
+% For fixed $z\in D$, the integrand $(t,\zeta)\mapsto f(t,\zeta)/(\zeta-z)$ is
+% continuous on the compact set $I_n\times\gamma$, so we may interchange the
+% order of integration:
+% \begin{equation}\label{eq:Fn-cif}
+%  F_n(z) = \frac{1}{2\pi i}\int_{\gamma}
+%           \frac{1}{\zeta-z}\left(\int_{I_n} f(t,\zeta)\,dt\right)d\zeta
+%         = \frac{1}{2\pi i}\int_{\gamma}\frac{F_n(\zeta)}{\zeta-z}\,d\zeta.
+% \end{equation}
+%
+% \textbf{Step 2: Passing to the limit $n\to\infty$.}
+% Because $\gamma$ is a compact subset of $U$, hypothesis~(i) implies that
+% $F_n(\zeta)\to F(\zeta)$ uniformly for $\zeta\in\gamma$. Since each $F_n$
+% is continuous on $\gamma$ (as $f$ is uniformly continuous on the compact
+% set $I_n\times\gamma$), the uniform limit $F$ is also continuous on
+% $\gamma$. Moreover, for any fixed $z\in D$, $|\zeta-z|\geq r-|z-z_0|>0$ on
+% $\gamma$, so $\frac{F_n(\zeta)}{\zeta-z}\to\frac{F(\zeta)}{\zeta-z}$
+% uniformly on $\gamma$. Letting $n\to\infty$ in \eqref{eq:Fn-cif} therefore
+% gives the Cauchy integral representation
+% \[
+%  F(z) = \frac{1}{2\pi i}\int_{\gamma}\frac{F(\zeta)}{\zeta-z}\,d\zeta
+%  \qquad (z\in D).
+% \]
+% Just as in Lecture~20 (expanding $\frac{1}{\zeta-z}$ as a geometric power
+% series about $z_0$), this representation shows that $F$ is analytic---hence
+% holomorphic---on $D$, and its derivative is
+% \[
+%  F'(z) = \frac{1}{2\pi i}\int_{\gamma}\frac{F(\zeta)}{(\zeta-z)^2}\,d\zeta
+%  \qquad (z\in D).
+% \]
+% Since $z_0\in U$ was arbitrary, $F$ is holomorphic on all of $U$.
+%
+% \textbf{Step 3: Differentiating under the integral sign.}
+% Fix $z\in D$. For any compact subinterval $J\subseteq I$, Cauchy's formula
+% for the first derivative and the same interchange as in Step~1 give
+% \[
+%  \int_J \frac{\partial}{\partial z}f(t,z)\,dt
+%  =\frac{1}{2\pi i}\int_\gamma
+%  \frac{\int_J f(t,\zeta)\,dt}{(\zeta-z)^2}\,d\zeta.
+% \]
+% By the ML estimate, the absolute value of this integral is bounded by
+% \[
+%  \frac{r}{(r-|z-z_0|)^2}
+%  \sup_{\zeta\in\gamma}\left|\int_J f(t,\zeta)\,dt\right|.
+% \]
+% Hypothesis~(i) makes this bound arbitrarily small for $J$ sufficiently
+% far into either tail. Thus the derivative integral converges by the
+% improper Cauchy criterion. Taking $J=I_n$ above and using uniform
+% convergence of $F_n$ on $\gamma$ gives
+% \[
+%  \int_I \frac{\partial}{\partial z}f(t,z)\,dt
+%  =\frac{1}{2\pi i}\int_\gamma\frac{F(\zeta)}{(\zeta-z)^2}\,d\zeta
+%  = F'(z).
+% \]
+% \end{proof}
+%
+%
+% End of original Section 1.
 
-To prepare for the Mellin transform identity from Lecture~31, we investigate
-the Gamma function $\Gamma(s)=\int_0^{\infty} e^{-t}t^{s-1}\,dt$
-for $\Real s>0$. To prove that $\Gamma$ is holomorphic, we first ask when
-an improper integral defines a holomorphic function of a parameter.
+\section{Morera's theorem and parameter-dependent integrals}\label{sec:hol-integrals}
 
-\begin{definition}[Absolute integrability and uniform convergence]
-\leavevmode
-\begin{enumerate}[label=\textup{(\arabic*)}]
- \item A continuous function $f:[0,\infty)\to\C$ is \emph{absolutely
-       integrable} if
-       \[
-        \int_0^{\infty} |f(t)|\,dt
-        = \lim_{B\to\infty}\int_0^{B} |f(t)|\,dt < \infty.
-       \]
- \item Let $U\subseteq\C$ be open and let $f:[0,\infty)\times U\to\C$ be
-       continuous. The improper integral $\int_0^{\infty}f(t,z)\,dt$
-       \emph{converges uniformly} on $K\subseteq U$ if for every $\varepsilon>0$
-       there exists $B_0>0$ (independent of $z\in K$) such that for all
-       $B_2 > B_1 > B_0$ and all $z\in K$,
-       \[
-        \left|\int_{B_1}^{B_2} f(t,z)\,dt\right| < \varepsilon.
-       \]
-\end{enumerate}
-For a general interval $I$ and a continuous function $f:I\times U\to\C$,
-apply the uniform Cauchy criterion to both tails. For every
-$\varepsilon>0$ there must be a compact subinterval $J_0\subseteq I$ such
-that $\bigl|\int_J f(t,z)\,dt\bigr|<\varepsilon$ for all $z\in K$ and all
-compact subintervals $J$ in either tail, with endpoints allowed at the
-ends of $J_0$. Once two truncations contain $J_0$, their difference is a
-sum of at most two signed integrals over such tails. This gives a uniform
-limit of the truncated integrals $F_n(z)=\int_{I_n}f(t,z)\,dt$ for any
-increasing exhaustion of $I$ by compact intervals $I_n$. The limit is
-independent of the exhaustion.
-\end{definition}
+To study the Gamma function, we first show that locally uniformly
+convergent integrals of holomorphic functions are holomorphic. We use
+Morera's theorem (Lecture~21), beginning with a finite interval.
 
-\begin{lemma}[Holomorphicity of parameter-dependent integrals]\label{lem:hol-integral}
-Let $I\subseteq\R$ be an interval (possibly open or unbounded), let
-$U\subseteq\C$ be open, and let $f:I\times U\to\C$ be continuous. Assume:
-\begin{enumerate}[label=\textup{(\roman*)}]
- \item for each compact subset $K\subseteq U$, the improper integral
-       $\int_I f(t,z)\,dt$ converges uniformly on $K$.
- \item for each fixed $t\in I$, the function $z\mapsto f(t,z)$ is
-       holomorphic on $U$.
-\end{enumerate}
-Then the function
+\begin{proposition}[Holomorphicity on a finite interval]\label{prop:finite-int-hol}
+Let $I=[a,b]\subset\R$ be a finite closed interval, let $U\subseteq\C$ be
+open, and let $f:I\times U\to\C$ be continuous in $(t,z)$. Suppose that for
+each fixed $t\in I$, the function $z\mapsto f(t,z)$ is holomorphic on $U$.
+Then
 \[
  F(z) = \int_I f(t,z)\,dt
 \]
-is holomorphic on $U$, and its derivative is given by differentiating under
-the integral sign:
-\begin{equation}\label{eq:diff-under-int}
- F'(z) = \int_I \frac{\partial}{\partial z} f(t,z)\,dt.
-\end{equation}
-\end{lemma}
+is holomorphic on $U$.
+\end{proposition}
 
 \begin{proof}
-Fix a point $z_0\in U$ and choose $r>0$ small enough that the closed disc
-$\overline{D}=\overline{D(z_0,r)}$ lies inside $U$. Let $\gamma=\partial D$
-be its boundary circle oriented counterclockwise.
+Fix any open disc $D$ with $\overline{D}\subset U$. Since $I\times\overline{D}$
+is compact, $f$ is uniformly continuous there, which implies that $F$ is
+continuous on $D$.
+
+By Morera's theorem (Lecture~21), it suffices to show
+$\int_{\partial R}F(z)\,dz=0$ for every closed rectangle $R\subset D$ with
+sides parallel to the axes.
 
 \begin{lecturefigure}
+\begin{minipage}{\linewidth}\centering
 \begin{tikzpicture}[>=stealth,font=\small,
- midarrow/.style={postaction={decorate},decoration={markings,mark=at position .35 with {\arrow{>}}}}]
+ midarrow/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{>}}}}]
  % Domain U
  \fill[lightblue!70] plot[smooth cycle,tension=0.8] coordinates
-  {(-2.1,-0.4) (-1.3,1.15) (0.7,1.35) (2.3,0.45) (1.9,-1.0) (-0.4,-1.2)};
+  {(-2.2,-0.35) (-1.35,1.15) (0.75,1.3) (2.35,0.4) (1.85,-1.05) (-0.45,-1.2)};
  \draw[courseblue,thick] plot[smooth cycle,tension=0.8] coordinates
-  {(-2.1,-0.4) (-1.3,1.15) (0.7,1.35) (2.3,0.45) (1.9,-1.0) (-0.4,-1.2)};
+  {(-2.2,-0.35) (-1.35,1.15) (0.75,1.3) (2.35,0.4) (1.85,-1.05) (-0.45,-1.2)};
  \node[courseblue] at (-1.35,0.42) {$U$};
- % Disc D with boundary gamma
- \fill[white,fill opacity=0.75] (0.15,0.05) circle (0.78);
- \draw[cayleyorange,very thick,midarrow] (0.15,0.05) circle (0.78);
- \node[cayleyorange,above left] at (-0.38,0.62) {$\gamma$};
- \node[darkgray,font=\footnotesize] at (0.58,0.42) {$D$};
- \fill[cayleyred] (0.02,-0.12) circle (1.5pt) node[right,font=\footnotesize,text=cayleyred] {$z$};
+ % Disc D
+ \fill[white,fill opacity=0.75] (0.25,0.05) circle (0.88);
+ \draw[darkgray,thick] (0.25,0.05) circle (0.88);
+ \node[darkgray,font=\footnotesize] at (1.28,0.68) {$D$};
+ % Rectangle R inside D
+ \draw[cayleyorange,very thick,midarrow] (-0.20,-0.28) -- (0.68,-0.28);
+ \draw[cayleyorange,very thick,midarrow] (0.68,-0.28) -- (0.68,0.34);
+ \draw[cayleyorange,very thick,midarrow] (0.68,0.34) -- (-0.20,0.34);
+ \draw[cayleyorange,very thick,midarrow] (-0.20,0.34) -- (-0.20,-0.28);
+ \node[cayleyorange,font=\footnotesize] at (0.24,0.03) {$R$};
 \end{tikzpicture}
 
-{\small Applying Cauchy's integral formula on $\gamma=\partial D\subset U$
-to each integrand $f(t,\cdot)$.}
+\vspace{0.15em}
+{\small Testing holomorphicity of $F(z)=\int_I f(t,z)\,dt$ on $D\subset U$
+via Morera's theorem on rectangles $R\subset D$.}
+\end{minipage}
 \end{lecturefigure}
 
-\textbf{Step 1: Reduction to compact intervals $I_n$.}
-Choose an increasing sequence of compact subintervals
-$I_1\subseteq I_2\subseteq\cdots\subset I$ exhausting $I$ (for instance,
-$I_n=[1/n,n]$ when $I=(0,\infty)$, or $I_n=[0,n]$ when $I=[0,\infty)$), and
-define
-\[
- F_n(z) = \int_{I_n} f(t,z)\,dt.
-\]
-For each $t\in I_n$ and every $z\in D$, hypothesis~(ii) and Cauchy's
-integral formula give
-\[
- f(t,z) = \frac{1}{2\pi i}\int_{\gamma}\frac{f(t,\zeta)}{\zeta-z}\,d\zeta.
-\]
-Integrating both sides over $I_n$, we obtain
-\[
- F_n(z) = \frac{1}{2\pi i}\int_{I_n}
-          \left(\int_{\gamma}\frac{f(t,\zeta)}{\zeta-z}\,d\zeta\right)dt.
-\]
-For fixed $z\in D$, the integrand $(t,\zeta)\mapsto f(t,\zeta)/(\zeta-z)$ is
-continuous on the compact set $I_n\times\gamma$, so we may interchange the
+Fix such a rectangle $R$. Since $(t,z)\mapsto f(t,z)$ is
+continuous on the compact set $I\times\partial R$, we may interchange the
 order of integration:
-\begin{equation}\label{eq:Fn-cif}
- F_n(z) = \frac{1}{2\pi i}\int_{\gamma}
-          \frac{1}{\zeta-z}\left(\int_{I_n} f(t,\zeta)\,dt\right)d\zeta
-        = \frac{1}{2\pi i}\int_{\gamma}\frac{F_n(\zeta)}{\zeta-z}\,d\zeta.
-\end{equation}
+\[
+ \int_{\partial R} F(z)\,dz
+ = \int_{\partial R}\left(\int_I f(t,z)\,dt\right)dz
+ = \int_I \left(\int_{\partial R} f(t,z)\,dz\right)dt.
+\]
+For each fixed $t\in I$, the function $z\mapsto f(t,z)$ is holomorphic on
+$D$, so Cauchy--Goursat gives $\int_{\partial R} f(t,z)\,dz = 0$.
+Thus Morera's theorem gives holomorphicity on $D$. Such discs cover $U$,
+so $F$ is holomorphic on $U$.
+\end{proof}
 
-\textbf{Step 2: Passing to the limit $n\to\infty$.}
-Because $\gamma$ is a compact subset of $U$, hypothesis~(i) implies that
-$F_n(\zeta)\to F(\zeta)$ uniformly for $\zeta\in\gamma$. Since each $F_n$
-is continuous on $\gamma$ (as $f$ is uniformly continuous on the compact
-set $I_n\times\gamma$), the uniform limit $F$ is also continuous on
-$\gamma$. Moreover, for any fixed $z\in D$, $|\zeta-z|\geq r-|z-z_0|>0$ on
-$\gamma$, so $\frac{F_n(\zeta)}{\zeta-z}\to\frac{F(\zeta)}{\zeta-z}$
-uniformly on $\gamma$. Letting $n\to\infty$ in \eqref{eq:Fn-cif} therefore
-gives the Cauchy integral representation
+\begin{corollary}[Holomorphicity of improper parameter-dependent integrals]\label{cor:hol-integral}
+Let $I\subseteq\R$ be an interval (possibly open or unbounded), let
+$U\subseteq\C$ be open, and let $f:I\times U\to\C$ be continuous.
+Suppose that $z\mapsto f(t,z)$ is holomorphic on $U$ for each fixed
+$t\in I$, and that the improper integral
 \[
- F(z) = \frac{1}{2\pi i}\int_{\gamma}\frac{F(\zeta)}{\zeta-z}\,d\zeta
- \qquad (z\in D).
+ F(z)=\int_I f(t,z)\,dt
 \]
-Just as in Lecture~20 (expanding $\frac{1}{\zeta-z}$ as a geometric power
-series about $z_0$), this representation shows that $F$ is analytic---hence
-holomorphic---on $D$, and its derivative is
-\[
- F'(z) = \frac{1}{2\pi i}\int_{\gamma}\frac{F(\zeta)}{(\zeta-z)^2}\,d\zeta
- \qquad (z\in D).
-\]
-Since $z_0\in U$ was arbitrary, $F$ is holomorphic on all of $U$.
+converges uniformly on every compact subset of $U$ (at both endpoints
+when both are improper). Then $F$ is holomorphic on $U$.
+\end{corollary}
 
-\textbf{Step 3: Differentiating under the integral sign.}
-Fix $z\in D$. For any compact subinterval $J\subseteq I$, Cauchy's formula
-for the first derivative and the same interchange as in Step~1 give
+\begin{proof}
+Choose an increasing exhaustion of $I$ by compact intervals $I_n$ and set
 \[
- \int_J \frac{\partial}{\partial z}f(t,z)\,dt
- =\frac{1}{2\pi i}\int_\gamma
- \frac{\int_J f(t,\zeta)\,dt}{(\zeta-z)^2}\,d\zeta.
+ F_n(z)=\int_{I_n}f(t,z)\,dt.
 \]
-By the ML estimate, the absolute value of this integral is bounded by
+By Proposition~\ref{prop:finite-int-hol}, each $F_n$ is holomorphic on $U$.
+The assumed uniform convergence on compact subsets gives $F_n\to F$
+locally uniformly, so $F$ is continuous. For every closed rectangle
+$R\subset U$ with sides parallel to the axes, uniform convergence on
+$\partial R$ gives
 \[
- \frac{r}{(r-|z-z_0|)^2}
- \sup_{\zeta\in\gamma}\left|\int_J f(t,\zeta)\,dt\right|.
+ \int_{\partial R}F(z)\,dz
+ =\lim_{n\to\infty}\int_{\partial R}F_n(z)\,dz=0.
 \]
-Hypothesis~(i) makes this bound arbitrarily small for $J$ sufficiently
-far into either tail. Thus the derivative integral converges by the
-improper Cauchy criterion. Taking $J=I_n$ above and using uniform
-convergence of $F_n$ on $\gamma$ gives
-\[
- \int_I \frac{\partial}{\partial z}f(t,z)\,dt
- =\frac{1}{2\pi i}\int_\gamma\frac{F(\zeta)}{(\zeta-z)^2}\,d\zeta
- = F'(z).
-\]
+Morera's theorem therefore shows that $F$ is holomorphic on $U$.
 \end{proof}
 
 
 % Source: handwritten Lecture 30, Nov. 30, pp. 2--4.
 \section{The Gamma function}\label{sec:gamma-function}
 
-We now apply Lemma~\ref{lem:hol-integral} to define and study the Gamma
+We now apply Corollary~\ref{cor:hol-integral} to define and study the Gamma
 function.
 
 \begin{definition}[The Gamma function]
@@ -352,7 +453,7 @@ $I\times U$. Then $f$ is continuous on $I\times U$, and for each fixed
 $t>0$ the function $s\mapsto e^{-t}e^{(s-1)\log t}$ is entire (hence
 holomorphic on $U$).
 
-To verify condition~(i) of Lemma~\ref{lem:hol-integral}, let $K\subseteq U$
+To verify uniform convergence on compact subsets, let $K\subseteq U$
 be compact. Since $\Real s$ is continuous and strictly positive on $K$,
 there exist constants $0<\sigma_1\leq\sigma_2<\infty$ such that
 \[
@@ -388,7 +489,7 @@ control both endpoints of $I=(0,\infty)$ uniformly on $K$:
 \end{itemize}
 These bounds give absolute convergence for each $s\in U$ and uniform
 convergence on each compact $K\subseteq U$. By
-Lemma~\ref{lem:hol-integral}, $\Gamma$ is holomorphic on $U$.
+Corollary~\ref{cor:hol-integral}, $\Gamma$ is holomorphic on $U$.
 \end{proof}
 
 Next we derive the fundamental functional equation of $\Gamma(s)$, which
@@ -528,255 +629,10 @@ $\{\Real s\leq 1\}$ the series diverges, while the meromorphic continuation
 is holomorphic there away from its pole at $s=1$.
 \end{warning}
 
-Our plan for this lecture and the next is twofold:
-\begin{enumerate}[label=\textup{(\arabic*)}]
- \item explain why $\zeta(s)$ and its analytic continuation are central to
-       the distribution of prime numbers;
- \item carry out the analytic continuation of $\Gamma(s)$ today, and use it
-       together with theta inversion in Lecture~33 to continue $\zeta(s)$.
-\end{enumerate}
-
-
-\section{The Euler product, primes, and the Prime Number Theorem}
-
-Why does $\zeta(s)$ tell us anything about prime numbers? The link is an
-identity discovered by Euler that expresses $\zeta(s)$ as an infinite
-product indexed by all prime numbers.
-
-\begin{theorem}[Euler product formula]\label{thm:euler-product}
-For every $s\in\C$ with $\Real s > 1$,
-\begin{equation}\label{eq:euler-product}
- \boxed{\displaystyle
-  \zeta(s) = \prod_{p\text{ prime}} \frac{1}{1-p^{-s}}.}
-\end{equation}
-\end{theorem}
-
-\begin{proof}
-Fix $s\in\C$ with $\sigma=\Real s > 1$. For every prime $p$, we have
-$|p^{-s}|=p^{-\sigma}<1$, so the geometric series formula
-$(1-x)^{-1}=\sum_{k=0}^{\infty} x^k$ ($|x|<1$) gives
-\[
- \frac{1}{1-p^{-s}}
- = 1 + p^{-s} + (p^2)^{-s} + (p^3)^{-s} + \cdots
- = \sum_{k=0}^{\infty} (p^k)^{-s},
-\]
-with absolute convergence.
-
-Let $p_1 < p_2 < p_3 < \cdots$ list all primes in increasing order. For any
-integer $N\geq 1$, multiply the absolutely convergent geometric series for
-the first $N$ primes:
-\begin{align*}
- \prod_{j=1}^{N}\frac{1}{1-p_j^{-s}}
- &= \bigl(1 + p_1^{-s} + p_1^{-2s} + \cdots\bigr)
-    \bigl(1 + p_2^{-s} + p_2^{-2s} + \cdots\bigr)
-    \cdots
-    \bigl(1 + p_N^{-s} + p_N^{-2s} + \cdots\bigr) \\
- &= \sum_{a_1,\dots,a_N \geq 0}
-    \bigl(p_1^{a_1} p_2^{a_2}\cdots p_N^{a_N}\bigr)^{-s}.
-\end{align*}
-By the Fundamental Theorem of Arithmetic, every positive integer $n$ factors
-uniquely as a product of prime powers. Hence as $(a_1,\dots,a_N)$ runs over
-all $N$-tuples of nonnegative integers, the products
-$p_1^{a_1}\cdots p_N^{a_N}$ hit each positive integer in the set
-\[
- S_N = \{n\in\Z_{\geq 1} : \text{every prime factor of } n \text{ belongs to }
-        \{p_1,\dots,p_N\}\}
-\]
-\emph{exactly once}. Therefore,
-\[
- \prod_{j=1}^{N}\frac{1}{1-p_j^{-s}} = \sum_{n\in S_N}\frac{1}{n^s}.
-\]
-Notice that every integer $n$ with $1\leq n\leq p_N$ has all its prime
-factors $\leq p_N$, so $\{1,2,\dots,p_N\}\subseteq S_N$. Consequently,
-\[
- \left|\zeta(s) - \prod_{j=1}^{N}\frac{1}{1-p_j^{-s}}\right|
- = \left|\sum_{n\notin S_N}\frac{1}{n^s}\right|
- \leq \sum_{n > p_N}\frac{1}{n^{\sigma}} \xrightarrow[N\to\infty]{} 0,
-\]
-because $\sum_{n=1}^{\infty} n^{-\sigma} < \infty$ for $\sigma > 1$ and
-$p_N\to\infty$ (there are infinitely many primes). Taking $N\to\infty$
-gives \eqref{eq:euler-product}.
-\end{proof}
-
-\begin{remark}[Euler's proof that there are infinitely many primes]
-In fact, the finite-product identity above already implies that there are
-infinitely many primes: if $\{p_1,\dots,p_N\}$ were the set of \emph{all}
-primes, then $S_N=\Z_{\geq 1}$ and for every real $s>1$ we would have
-$\sum_{n=1}^{\infty} n^{-s} = \prod_{j=1}^{N}(1-p_j^{-s})^{-1}$. As
-$s\to 1^+$, the product tends to the finite number
-$\prod_{j=1}^{N}(1-p_j^{-1})^{-1}$. But for any $M\geq 1$, the sum is
-bounded below by $\sum_{n=1}^{M}n^{-s}$, which tends to
-$\sum_{n=1}^{M}1/n$. These lower bounds grow without bound as $M\to\infty$,
-giving a contradiction.
-\end{remark}
-
-We can ask much more than whether there are infinitely many primes: how
-densely are they distributed?
-
-\begin{definition}[Prime counting function]
-For any real number $x>0$, let
-\[
- \pi(x) = \#\{\text{primes } p \leq x\}
-\]
-denote the number of primes not exceeding $x$.
-\end{definition}
-
-The asymptotic growth of $\pi(x)$ is described by one of the landmark
-theorems of nineteenth-century mathematics, proved independently in 1896 by
-Hadamard and de la Vall\'ee Poussin using complex analysis.
-
-\begin{theorem}[Prime Number Theorem, 1896]
-As $x\to\infty$,
-\[
- \boxed{\displaystyle
-  \pi(x) \sim \frac{x}{\log x},
-  \qquad\text{meaning}\qquad
-  \lim_{x\to\infty}\frac{\pi(x)}{x/\log x} = 1.}
-\]
-\end{theorem}
-
-How does analytic continuation of $\zeta(s)$ enter the picture? Assume that
-$\zeta(s)$ has been meromorphically continued to $\C$ with its only pole at
-$s=1$. Then $\zeta(s)$ is defined and holomorphic everywhere along the
-vertical line $\Real s = 1$ except at $s=1$ itself.
-
-\begin{fact}
-The meromorphic continuation of $\zeta(s)$ has \emph{no zeros} on the line
-$\Real s = 1$.
-\end{fact}
-
-This nonvanishing property is equivalent to the Prime Number Theorem.
-In Lecture~33 we will prove that $\zeta(1+it)\neq 0$ for all real $t\neq 0$
-and outline how this implies the Prime Number Theorem.
-
-To study the error in the prime-counting approximation, compare $\pi(x)$
-with the logarithmic integral
-\[
- \operatorname{Li}(x)=\int_2^x\frac{dt}{\log t}
- \sim \frac{x}{\log x}\qquad(x\to\infty).
-\]
-
-\begin{remark}[The Riemann Hypothesis]
-The \emph{Riemann Hypothesis} asserts that every nontrivial zero of $\zeta(s)$
-lies on the \emph{critical line} $\Real s=\tfrac12$. Under this hypothesis,
-the prime-counting error satisfies
-\[
- \pi(x)-\operatorname{Li}(x)=O\bigl(\sqrt{x}\log x\bigr)
- \qquad(x\to\infty).
-\]
-\end{remark}
-
-\begin{lecturefigure}
-\begin{tikzpicture}[>=stealth,font=\small]
- \fill[lightorange!70] (0,-1.35) rectangle (2.2,1.35);
- \draw[darkgray!70,->] (-0.85,0) -- (3.55,0) node[right,text=darkgray] {$\Real s$};
- \draw[darkgray!70,thick] (0,-1.35) -- (0,1.35);
- \draw[cayleyblue,dashed,very thick] (1.1,-1.40) -- (1.1,1.40);
- \draw[darkgray!70,thick] (2.2,-1.35) -- (2.2,1.35);
- % Pole at s=1 marked with red x
- \draw[cayleyred,very thick] (2.2-0.08,-0.08) -- (2.2+0.08,0.08);
- \draw[cayleyred,very thick] (2.2-0.08,0.08) -- (2.2+0.08,-0.08);
- % Labels
- \node[below,font=\scriptsize,text=darkgray] at (0,-1.40) {$0$};
- \node[below,font=\scriptsize,text=cayleyblue] at (1.1,-1.42) {$\tfrac12$};
- \node[below,font=\scriptsize,text=darkgray] at (2.2,-1.40) {$1$};
- \node[above right,font=\scriptsize,text=cayleyred] at (2.26,0.06) {pole at $s=1$};
- \node[right,font=\scriptsize,text=darkgray,align=left] at (2.35,0.85)
-  {no zeros on\\$\Real s = 1$ (PNT)};
- \node[above,font=\scriptsize,text=cayleyblue] at (1.1,1.42) {critical line (RH)};
-\end{tikzpicture}
-
-{\small The critical strip $0\leq\Real s\leq 1$: nonvanishing on
-$\Real s=1$ drives the Prime Number Theorem; the Riemann Hypothesis places
-all zeros in the strip on $\Real s=\tfrac12$.}
-\end{lecturefigure}
-
-
-\section{Morera's theorem and parameter-dependent integrals}
-
-Before continuing $\Gamma(s)$ and $\zeta(s)$, let us revisit the
-holomorphicity of parameter-dependent integrals from
-Section~\ref{sec:hol-integrals} using \emph{Morera's theorem} (Lecture~21).
-
-\begin{proposition}[Holomorphicity on a finite interval]\label{prop:finite-int-hol}
-Let $I=[a,b]\subset\R$ be a finite closed interval, let $U\subseteq\C$ be
-open, and let $f:I\times U\to\C$ be continuous in $(t,z)$. Suppose that for
-each fixed $t\in I$, the function $z\mapsto f(t,z)$ is holomorphic on $U$.
-Then
-\[
- F(z) = \int_I f(t,z)\,dt
-\]
-is holomorphic on $U$.
-\end{proposition}
-
-\begin{proof}
-Fix any open disc $D$ with $\overline{D}\subset U$. Since $I\times\overline{D}$
-is compact, $f$ is uniformly continuous there, which implies that $F$ is
-continuous on $D$.
-
-By Morera's theorem (Lecture~21), it suffices to show
-$\int_{\partial R}F(z)\,dz=0$ for every closed rectangle $R\subset D$ with
-sides parallel to the axes.
-
-\begin{lecturefigure}
-\begin{minipage}{\linewidth}\centering
-\begin{tikzpicture}[>=stealth,font=\small,
- midarrow/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{>}}}}]
- % Domain U
- \fill[lightblue!70] plot[smooth cycle,tension=0.8] coordinates
-  {(-2.2,-0.35) (-1.35,1.15) (0.75,1.3) (2.35,0.4) (1.85,-1.05) (-0.45,-1.2)};
- \draw[courseblue,thick] plot[smooth cycle,tension=0.8] coordinates
-  {(-2.2,-0.35) (-1.35,1.15) (0.75,1.3) (2.35,0.4) (1.85,-1.05) (-0.45,-1.2)};
- \node[courseblue] at (-1.35,0.42) {$U$};
- % Disc D
- \fill[white,fill opacity=0.75] (0.25,0.05) circle (0.88);
- \draw[darkgray,thick] (0.25,0.05) circle (0.88);
- \node[darkgray,font=\footnotesize] at (1.28,0.68) {$D$};
- % Rectangle R inside D
- \draw[cayleyorange,very thick,midarrow] (-0.20,-0.28) -- (0.68,-0.28);
- \draw[cayleyorange,very thick,midarrow] (0.68,-0.28) -- (0.68,0.34);
- \draw[cayleyorange,very thick,midarrow] (0.68,0.34) -- (-0.20,0.34);
- \draw[cayleyorange,very thick,midarrow] (-0.20,0.34) -- (-0.20,-0.28);
- \node[cayleyorange,font=\footnotesize] at (0.24,0.03) {$R$};
-\end{tikzpicture}
-
-\vspace{0.15em}
-{\small Testing holomorphicity of $F(z)=\int_I f(t,z)\,dt$ on $D\subset U$
-via Morera's theorem on rectangles $R\subset D$.}
-\end{minipage}
-\end{lecturefigure}
-
-Fix such a rectangle $R$. Since $(t,z)\mapsto f(t,z)$ is
-continuous on the compact set $I\times\partial R$, we may interchange the
-order of integration:
-\[
- \int_{\partial R} F(z)\,dz
- = \int_{\partial R}\left(\int_I f(t,z)\,dt\right)dz
- = \int_I \left(\int_{\partial R} f(t,z)\,dz\right)dt.
-\]
-For each fixed $t\in I$, the function $z\mapsto f(t,z)$ is holomorphic on
-$D$, so Cauchy--Goursat gives $\int_{\partial R} f(t,z)\,dz = 0$.
-Thus Morera's theorem gives holomorphicity on $D$. Such discs cover $U$,
-so $F$ is holomorphic on $U$.
-\end{proof}
-
-\textbf{Applying this to $\Gamma(s)$.}
-On $U=\{s\in\C:\Real s>0\}$, truncate the Gamma integral at both endpoints
-using the compact intervals $I_n=[1/n,n]$ ($n\geq 1$):
-\[
- F_n(s) = \int_{1/n}^{n} e^{-t}t^{s}\,\frac{dt}{t}.
-\]
-By Proposition~\ref{prop:finite-int-hol}, each $F_n$ is holomorphic on $U$.
-The tail estimates in the proof of Proposition~\ref{prop:gamma-hol} give
-$F_n\to\Gamma$ uniformly on compact subsets of $U$, so $\Gamma$ is continuous
-there. For every closed rectangle $R\subset U$ with sides parallel to the
-axes, uniform convergence on $\partial R$ gives
-\[
- \int_{\partial R}\Gamma(s)\,ds
- = \lim_{n\to\infty}\int_{\partial R} F_n(s)\,ds = 0,
-\]
-and Morera's theorem again confirms that $\Gamma(s)$ is holomorphic for
-$\Real s > 0$.
+We carry out the analytic continuation of $\Gamma(s)$ today. In
+Lecture~33 we will explain the connection between $\zeta(s)$ and prime
+numbers, and use the Gamma function together with theta inversion to
+continue $\zeta(s)$.
 
 
 \section{Analytic continuation of the Gamma function}\label{sec:gamma-continuation}
@@ -812,8 +668,8 @@ functional equation suggests setting
 \[
  \Gamma(z) = \frac{\Gamma(z+1)}{z}.
 \]
-We therefore \emph{define} $\Gamma(z)=\Gamma(z+1)/z$ on the half-plane
-$\{\Real z > -1\}$. By \eqref{eq:gamma-shift}, this agrees with the
+We therefore \emph{define} $\Gamma(z)=\Gamma(z+1)/z$ for
+$\Real z>-1$ and $z\neq 0$. By \eqref{eq:gamma-shift}, this agrees with the
 original integral definition on $\{\Real z > 0\}$, and since $\Gamma(z+1)$
 is holomorphic on $\{\Real z > -1\}$ with $\Gamma(1)=1\neq 0$, this
 continuation is meromorphic on $\{\Real z > -1\}$ with a single simple pole
@@ -854,7 +710,8 @@ on the half-plane $\{\Real s > -(n+1)\}$, so setting
  \Gamma(s) = \frac{\Gamma(s+n+1)}{s(s+1)\cdots(s+n)}
  \qquad (\Real s > -(n+1))
 \end{equation}
-defines a meromorphic function on $\{\Real s > -(n+1)\}$. On that
+defines a meromorphic function on $\{\Real s > -(n+1)\}$, with the
+quotient interpreted meromorphically at the zeros of its denominator. On that
 half-plane, $\Real(s+n+1)>0$, so \eqref{eq:gamma-shift} gives
 $\Gamma(s+n+2)=(s+n+1)\Gamma(s+n+1)$. Cancelling the corresponding factor
 shows that the formula for $n+1$ agrees with the formula for $n$ on their
@@ -871,9 +728,10 @@ For $n\geq 1$, the residue at $s=-n$ is
  \operatorname{Res}_{s=-n}\Gamma(s)
  = \lim_{s\to -n} (s+n)\,\frac{\Gamma(s+n+1)}{s(s+1)\cdots(s+n)}
  = \frac{\Gamma(1)}{(-n)(-n+1)\cdots(-1)}
- = \frac{(-1)^n}{n!} \neq 0,
+ = \frac{(-1)^n}{n!} \neq 0.
 \]
-This is nonzero, and the case $n=0$ was established above. Finally, the
+Thus each $s=-n$ is indeed a simple pole; the case $n=0$ was established
+above. Finally, the
 two meromorphic functions $s\,\Gamma(s)$ and $\Gamma(s+1)$ agree on
 $\{\Real s>0\}$, so uniqueness gives their equality on $\C$.
 \end{proof}
@@ -899,7 +757,8 @@ $\Gamma(s)$ has no zeros anywhere in $\C$.
 
 \begin{proof}
 For $s\notin\Z$, both Gamma factors in \eqref{eq:reflection} are finite
-and their product is nonzero. Dividing by $\Gamma(s)$ gives
+and their product is nonzero, so neither factor vanishes. Rearranging
+\eqref{eq:reflection} gives
 \[
  \frac{1}{\Gamma(s)} = \Gamma(1-s)\cdot\frac{\sin(\pi s)}{\pi}.
 \]
@@ -912,14 +771,16 @@ Examine the two factors on the right-hand side:
        precisely at all integers $s=0,\pm 1,\pm 2,\dots$ (since its
        derivative at $s=m\in\Z$ is $\cos(\pi m)=(-1)^m\neq 0$).
 \end{itemize}
-At each positive integer $s=1,2,3,\dots$, the simple pole of $\Gamma(1-s)$
+At each positive integer $s=n\geq 1$, the simple pole of $\Gamma(1-s)$
 cancels the simple zero of $\sin(\pi s)$, so the product has a removable
 singularity there with nonzero value $1/\Gamma(n)=1/(n-1)!$.
 The product therefore gives an entire extension of $1/\Gamma(s)$.
 
 At each nonpositive integer $s=-n$, the Gamma factor is
 $\Gamma(1-s)=\Gamma(n+1)=n!\neq 0$. Hence the simple zeros of $\sin(\pi s)$
-at $s=0,-1,-2,\dots$ give all the zeros of the extension.
+at $s=0,-1,-2,\dots$ give simple zeros of the extension. There are no
+other zeros: at nonintegers both factors are nonzero, and at positive
+integers the extension has the nonzero values computed above.
 \end{proof}
 
 \end{document}

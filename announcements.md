@@ -11,6 +11,9 @@
 # The site sorts by date and shows the newest first, so old announcements
 # stay on the page as a running log.
 
+## 2026-12-01 [important]
+**Final exam coverage:** The final exam covers only material up to and including Lecture 31 (including the Fourier transform). Material from Lecture 32 onward is not included.
+
 ## 2026-11-25 [important]
 **No class on Monday, December 7.**
 
