@@ -11,6 +11,9 @@
 # The site sorts by date and shows the newest first, so old announcements
 # stay on the page as a running log.
 
+## 2026-12-02
+[Solutions to the past final exam questions](exams/past-final-solutions.pdf) are now available. The numbering matches the [question packet](exams/past-final-questions.pdf).
+
 ## 2026-12-01 [important]
 **Final exam coverage:** The final exam covers only material up to and including Lecture 31 (including the Fourier transform). Material from Lecture 32 onward is not included.
 
