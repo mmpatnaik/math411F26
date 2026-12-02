@@ -1,0 +1,334 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.75in]{geometry}
+\usepackage{amsmath,amssymb,enumitem,xcolor,fancyhdr,hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{titlesec}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+\definecolor{blue}{HTML}{203D66}
+\hypersetup{colorlinks=true,linkcolor=blue}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small MATH 411 \enspace Honors Complex Variables}
+\fancyhead[R]{\small Final review}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=6pt,topsep=3pt}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathbb D}\newcommand{\HH}{\mathbb H}
+\DeclareMathOperator{\Res}{Res}\DeclareMathOperator{\Log}{Log}\DeclareMathOperator{\Arg}{Arg}
+\newcommand{\topic}[1]{\subsection*{\color{blue}#1}}
+\newcommand{\pageheading}[2]{{\Large\bfseries\color{blue}#1}\par{\small #2}\par\medskip}
+\begin{document}
+\pageheading{Final Exam Review Sheet}{Fall 2026 \quad December 1, 2026}
+\textbf{Coverage:} All material through Poisson summation: Lectures 1--30 and Lecture 31, Section 1. No questions on theta, zeta, or gamma functions. 
+
+\topic{1. Complex numbers, topology, and differentiation \normalfont\small (Lectures 1--5)}
+\begin{itemize}
+\item Complex arithmetic, conjugation, modulus, triangle and reverse triangle inequalities; polar form; $e^{x+iy}=e^x(\cos y+i\sin y)$; roots of unity and all solutions of $z^n=w$.
+\item Stereographic projection and $\widehat\C=\C\cup\{\infty\}$; circles and lines in the extended plane. Open and closed sets, discs, interior, boundary, adherent points, connectedness, limits, and continuity.
+\item The complex derivative is a limit over \emph{all} complex increments:
+\[
+ f'(z_0)=\lim_{h\to0}\frac{f(z_0+h)-f(z_0)}h.
+\]
+Holomorphic means complex differentiable on an open set. Know the sum, product, quotient, and chain rules, and the linear approximation formulation.
+\item \textbf{Cauchy--Riemann criterion.} For $f=u+iv$, complex differentiability at a point is equivalent to real total differentiability there together with
+\[
+ u_x=v_y,\qquad u_y=-v_x;\qquad f'=u_x+iv_x.
+\]
+Continuous first partial derivatives imply real total differentiability. The equations alone at one point do not supply this hypothesis.
+\item On a connected open set, $f'=0$ implies $f$ is constant. Know the corresponding consequences when $\Re f$, $\Im f$, or $|f|$ is constant. 
+\end{itemize}
+\topic{2. Formal series and convergence \normalfont\small (Lectures 6--9)}
+\begin{itemize}
+\item In $\C[[T]]$: addition, products, inverses when the constant term is nonzero, composition when the inner series has zero constant term, and factoring out the first nonzero power. Compute coefficients recursively.
+\item Cauchy sequences, absolute convergence, comparison tests, pointwise versus uniform convergence, sup norms, uniformly Cauchy sequences, and the Weierstrass $M$-test. Uniform limits of continuous functions are continuous.
+\item For $\sum a_n(z-c)^n$, Hadamard's formula gives
+\[
+ \frac1R=\limsup_{n\to\infty}|a_n|^{1/n}.
+\]
+There is absolute convergence for $|z-c|<R$, uniform convergence on each smaller closed disc, and divergence for $|z-c|>R$. Check boundary points separately. Handle series with missing powers carefully.
+\item Differentiation and integration term by term preserve the radius of convergence. Re-centering a convergent power series shows it is analytic throughout its disc of convergence.
+\end{itemize}
+\newpage
+\pageheading{Integration, homotopy, and logarithms}{Lectures 11--19}
+\topic{3. Path integrals and primitives}
+For a piecewise $C^1$ path $\gamma:[a,b]\to U$,
+\[
+ \int_\gamma f(z)\,dz=\int_a^b f(\gamma(t))\gamma'(t)\,dt,
+ \qquad \left|\int_\gamma f\right|\leq \sup_\gamma|f|\,L(\gamma).
+\]
+Know concatenation, change of parametrization, reversal of orientation, and direct computations on segments and circles. In particular, on a positively oriented circle about $c$,
+\[
+ \int_{|z-c|=r}(z-c)^n\,dz=
+ \begin{cases}2\pi i&n=-1,\\0&n\in\Z,\ n\ne-1.\end{cases}
+\]
+\begin{itemize}
+\item If $F'=f$, then $\int_\gamma f=F(\gamma(b))-F(\gamma(a))$. For continuous $f$ on a domain, existence of a primitive is equivalent to path independence, or to vanishing of every closed-path integral.
+\item \textbf{Cauchy--Goursat:} a holomorphic function integrates to zero around the boundary of a closed rectangle contained in its domain. No continuity of $f'$ is assumed. Review the nested-rectangle proof and its final ML estimate; compare the proof using Green's theorem under stronger regularity assumptions.
+\item A holomorphic function on a disc has a primitive. Review the horizontal-then-vertical path construction. Understand why $1/z$ has local primitives on $\C\setminus\{0\}$ but no global primitive there.
+\end{itemize}
+\topic{4. Continuous curves and homotopy}
+\begin{itemize}
+\item Compactness: finite subcovers and a uniform neighbourhood of a compact subset of an open set. Cover a continuous curve by a finite chain of discs and define its integral by increments of local primitives. Explain independence of choices and agreement with the usual integral.
+\item Fixed-endpoint homotopy, null-homotopic loops, and simply connected domains. Convex and star-shaped open sets are simply connected.
+\item \textbf{Homotopy form of Cauchy's theorem:} integrals of a holomorphic function along fixed-endpoint homotopic paths are equal. Review the chain-of-discs argument and subdivision of the homotopy. On a simply connected domain, every holomorphic function has a primitive.
+\item Contour deformation must stay inside the domain of holomorphicity. Review rectangular shifts for the Gaussian and the indented semicircular contour for $\int_0^\infty(1-\cos x)/x^2\,dx=\pi/2$. Justify both large-arc and small-arc limits.
+\end{itemize}
+\topic{5. Logarithms and powers}
+A branch $L$ of $\log z$ satisfies $e^{L(z)}=z$ and $L'(z)=1/z$. The principal branch is
+\[
+ \Log z=\ln|z|+i\Arg z,\quad -\pi<\Arg z<\pi,
+ \quad z\in\C\setminus(-\infty,0].
+\]
+On a simply connected domain $U$, a nonvanishing holomorphic $f$ has a holomorphic logarithm:
+\[
+ L_f(z)=w_0+\int_{z_0}^z\frac{f'(\zeta)}{f(\zeta)}\,d\zeta,
+ \qquad e^{w_0}=f(z_0).
+\]
+Two logarithms differ by a constant in $2\pi i\Z$ on a connected domain. Define branches of powers by $f^\alpha=e^{\alpha L_f}$. Know why there is no global continuous logarithm, or $n$th root ($n\ge2$), of $z$ on $\C\setminus\{0\}$. Product identities for logarithms require compatible branches.
+\newpage
+\pageheading{Taylor series, Laurent series, and singularities}{Lectures 9--11 and 18--23}
+\topic{6. Cauchy's formula and its consequences}
+If $f$ is holomorphic on a neighbourhood of $\overline{D(c,R)}$, then for $|z-c|<R$,
+\[
+ f^{(n)}(z)=\frac{n!}{2\pi i}\int_{|\zeta-c|=R}
+ \frac{f(\zeta)}{(\zeta-z)^{n+1}}\,d\zeta \quad(n\ge0).
+\]
+All circles here are positively oriented. At the centre, with $M_R=\max_{|\zeta-c|=R}|f(\zeta)|$,
+\[
+ f(z)=\sum_{n=0}^{\infty}a_n(z-c)^n,\qquad
+ a_n=\frac{f^{(n)}(c)}{n!},\qquad |a_n|\leq\frac{M_R}{R^n}.
+\]
+\begin{itemize}
+\item Holomorphic $\Longleftrightarrow$ analytic. Obtain the Taylor expansion by expanding the Cauchy kernel as a geometric series, with a uniform bound that permits integration term by term.
+\item Uniqueness of power series, isolated zeros, and the identity principle: holomorphic functions on a domain that agree on a set with an accumulation point \emph{in the domain} agree everywhere. Review analytic extensions of real functions, including exponential, sine, and cosine.
+\item \textbf{Liouville:} a bounded entire function is constant. More generally, $|f(z)|\leq C(1+|z|^m)$ for an entire $f$ and integer $m\ge0$ implies $f$ is a polynomial of degree at most $m$. Use Cauchy estimates and let $R\to\infty$.
+\item \textbf{Fundamental theorem of algebra:} apply Liouville to $1/P$ if a nonconstant polynomial $P$ had no zeros.
+\item \textbf{Morera:} a continuous function whose integrals around all closed rectangles in its domain vanish is holomorphic. Apply this to locally uniform limits of holomorphic functions.
+\end{itemize}
+\topic{7. Laurent expansions and isolated singularities}
+On $r<|z-c|<R$, a holomorphic function has a unique expansion
+\[
+ f(z)=\sum_{n\in\Z}a_n(z-c)^n,\qquad
+ a_n=\frac1{2\pi i}\int_{|\zeta-c|=\rho}
+ \frac{f(\zeta)}{(\zeta-c)^{n+1}}\,d\zeta \quad(r<\rho<R).
+\]
+Convergence is uniform on compact subannuli. Review Cauchy's formula on an annulus (outer circle minus inner circle), then the two geometric expansions. For rational functions, use partial fractions and state the annulus for \emph{each} expansion.
+
+At an isolated singularity $c$, classify the principal part:
+\begin{itemize}
+\item \textbf{Removable:} no negative powers; equivalently, $f$ is bounded on a punctured neighbourhood. Find the holomorphic extension.
+\item \textbf{Pole of order $m$:} finitely many negative powers, with lowest power $(z-c)^{-m}$; equivalently, $(z-c)^mf(z)$ extends with a nonzero value at $c$. Also $|f(z)|\to\infty$.
+\item \textbf{Essential:} infinitely many nonzero negative coefficients. The image of every punctured neighbourhood is dense in $\C$ (Casorati--Weierstrass).
+\end{itemize}
+
+\newpage
+\pageheading{Residues, real integrals, and zeros}{Lectures 23--26}
+\topic{8. Winding numbers and the residue theorem}
+For a closed path avoiding $c$,
+\[
+ w(\gamma,c)=\frac1{2\pi i}\int_\gamma\frac{dz}{z-c}\in\Z,
+ \qquad \Res_c f=a_{-1}.
+\]
+If $f$ is holomorphic on $U$ except at finitely many isolated singularities $c_j$, and $\gamma$ avoids them and is null-homotopic in $U$, then
+\[
+ \boxed{\int_\gamma f(z)\,dz=2\pi i\sum_j w(\gamma,c_j)\Res_{c_j}f.}
+\]
+Review the proof by subtracting principal parts. For a positively oriented simple contour, the winding number is $1$ inside and $0$ outside.
+
+\textbf{Residue methods.} Use series, simple-pole limits, or derivatives:
+\[
+ \Res_c\frac{g}{h}=\frac{g(c)}{h'(c)}\quad(h(c)=0,\ h'(c)\ne0),
+ \qquad
+ \Res_c f=\frac1{(m-1)!}\left[\frac{d^{m-1}}{dz^{m-1}}\big((z-c)^mf(z)\big)\right]_{z=c}
+\]
+when $g,h$ are holomorphic near $c$, or when $f$ has a pole of order $m$, respectively.
+\topic{9. Turning real integrals into contour integrals}
+\begin{itemize}
+\item \textbf{Trigonometric integrals:} set $z=e^{i\theta}$ and use
+\[
+ \cos\theta=\tfrac12(z+z^{-1}),\qquad
+ \sin\theta=\tfrac1{2i}(z-z^{-1}),\qquad d\theta=\frac{dz}{iz}.
+\]
+Simplify the entire rational integrand, including $1/(iz)$, before locating poles in $|z|<1$.
+\item \textbf{Improper rational integrals:} if there are no real poles and the rational function is $O(|z|^{-2})$ at infinity, close with an upper semicircle. Its integral tends to zero by ML, and the real integral is $2\pi i$ times the sum of upper-half-plane residues.
+\item \textbf{Exponential factors:} $|e^{itz}|=e^{-t\Im z}$. Select the half-plane where the exponential decays, and justify the arc estimate. A lower semicircle traversed from $R$ to $-R$ closes the real segment clockwise, giving a minus sign.
+
+\end{itemize}
+\topic{10. Argument principle and Rouch\'e's theorem}
+A nonzero meromorphic function has the local form $f(z)=(z-c)^m g(z)$, where $g(c)\ne0$ and $m\in\Z$. Then $\operatorname{ord}_c f=m$ and
+$\Res_c(f'/f)=m$; zeros have positive order and poles negative order.
+
+If $f$ is meromorphic near and inside a positively oriented simple contour $\gamma$, with no zeros or poles on it, then
+\[
+ \frac1{2\pi i}\int_\gamma\frac{f'}f\,dz=N-P,
+\]
+counting zeros and poles with multiplicity. If $f,g$ are holomorphic near and inside $\gamma$ and $|g|<|f|$ on $\gamma$, then $f$ and $f+g$ have the same number of zeros inside. Know the proof using $f+tg$, $0\le t\le1$, and an integer-valued continuous integral. Choose a dominant term and verify the \emph{strict} boundary inequality.
+\newpage
+\pageheading{Mapping theorems and analytic isomorphisms}{Lectures 26--29}
+\topic{11. Open mapping, maximum modulus, and inverses}
+\begin{itemize}
+\item \textbf{Open mapping:} a nonconstant holomorphic function on a domain maps open sets to open sets. Review the local proof using Rouch\'e's theorem and the order of a zero.
+\item \textbf{Maximum modulus:} if $|f|$ has a local maximum inside a domain and $f$ is holomorphic, then $f$ is constant. On a bounded domain, a function continuous on the closure and holomorphic inside has its maximum modulus on the boundary. The minimum-modulus version requires applying this to $1/f$ where $f\ne0$.
+\item An \textbf{analytic isomorphism} is a holomorphic bijection with holomorphic inverse. A holomorphic injection has nonzero derivative everywhere; review the multiplicity/Rouch\'e argument. Its inverse is holomorphic, with
+\[
+ (f^{-1})'(w)=\frac1{f'(f^{-1}(w))}.
+\]
+Nonvanishing derivative alone does not imply global injectivity (consider $e^z$).
+\end{itemize}
+\topic{12. Schwarz's lemma and automorphisms}
+Let $\D=\{|z|<1\}$ and $\HH=\{\Im z>0\}$. If $f:\D\to\D$ is holomorphic and $f(0)=0$, then
+\[
+ |f(z)|\le|z|,\qquad |f'(0)|\le1.
+\]
+Equality at a nonzero point, or $|f'(0)|=1$, forces $f(z)=e^{i\theta}z$. Prove this by extending $f(z)/z$ across $0$, applying maximum modulus on $|z|\le r<1$, and letting $r\uparrow1$.
+\begin{itemize}
+\item The course convention is $\displaystyle\psi_\alpha(z)=\frac{\alpha-z}{1-\overline\alpha z}$. It interchanges $0$ and $\alpha$ and satisfies $\psi_\alpha^{-1}=\psi_\alpha$.
+\item Every automorphism of $\D$ is $e^{i\theta}\psi_\alpha$, $|\alpha|<1$. Normalize to fix $0$ and apply Schwarz's lemma to the map \emph{and its inverse}.
+\item The Cayley maps in the notes are
+\[
+ F(z)=\frac{i-z}{i+z}:\HH\to\D,
+ \qquad G(w)=i\frac{1-w}{1+w}:\D\to\HH.
+\]
+Every automorphism of $\HH$ is $(az+b)/(cz+d)$ for real $a,b,c,d$ with $ad-bc>0$; normalize the determinant to $1$. Matrices differing by sign then define the same map.
+%
+%\item Conjugate by known isomorphisms to move fixed points to $0$ or transport automorphisms between domains. Practice the two-fixed-point result and the Schwarz--Pick derivative inequality from Homework 6.
+\end{itemize}
+\topic{13. Constructing maps and tracking domains}
+\begin{itemize}
+\item $z^n$ maps $0<\arg z<\pi/n$ isomorphically onto $\HH$. A chosen logarithm maps $\HH$ onto $0<\Im w<\pi$; the inverse is $e^w$.
+\item $J(z)=z+1/z$ maps $|z|>1$ isomorphically onto $\C\setminus[-2,2]$. On $|z|=1$, $J(e^{i\theta})=2\cos\theta$. For $z=re^{i\theta}$,
+\[
+ \Re J=(r+r^{-1})\cos\theta,\qquad \Im J=(r-r^{-1})\sin\theta.
+\]
+Review its restrictions to upper semicircular regions and the resulting images. Use the quadratic equation and the product of its roots to prove bijectivity.
+\end{itemize}
+\newpage
+\pageheading{The Fourier transform, inversion, and Poisson summation}{Lecture 14; Lecture 29, Section 2; Lecture 30; Lecture 31, Section 1}
+\topic{14. Convention, convergence, and examples}
+The course uses the normalization
+\[
+ \boxed{\widehat f(\xi)=\int_{-\infty}^{\infty}f(x)e^{-2\pi i x\xi}\,dx.}
+\]
+If $f$ is continuous and $|f(x)|\le A/(1+x^2)$ (\emph{moderate decay}), this integral converges absolutely and $|\widehat f(\xi)|\le\pi A$. For $a>0$, $\mathcal F_a$ consists of holomorphic functions on
+$S_a=\{z:|\Im z|<a\}$ satisfying, for a \emph{single} $A$,
+\[
+ |f(x+iy)|\le\frac{A}{1+x^2}\quad(x\in\R,\ |y|<a),
+ \qquad \mathcal F=\bigcup_{a>0}\mathcal F_a.
+\]
+The bound is uniform in the height $y$. 
+
+%Examples include $e^{-\pi\lambda z^2}$ ($\lambda>0$) on every fixed strip, and $c/(c^2+z^2)$ for strips of width parameter $a<c$.
+%\[
+% \widehat{e^{-\pi x^2}}(\xi)=e^{-\pi\xi^2},\qquad
+% \widehat{e^{-\pi\lambda x^2}}(\xi)=\lambda^{-1/2}e^{-\pi\xi^2/\lambda}.
+%\]
+Review the Gaussian integral, completing the square, rectangular contour shifting, and scaling. Sine and cosine on the whole real line do not have absolutely convergent Fourier integrals; the illustrative frequency spikes in the notes are not ordinary integrable functions.
+\topic{15. Contour shifting and exponential decay}
+If $f\in\mathcal F_a$ and $|y|<a$, then
+\[
+ \widehat f(\xi)=\int_\R f(u+iy)e^{-2\pi i(u+iy)\xi}\,du.
+\]
+Apply Cauchy's theorem to a rectangle and bound each vertical edge by
+$|y|A e^{2\pi|y\xi|}/(1+R^2)$. For $0<b<a$, shift \emph{down} to $y=-b$ when $\xi>0$, and \emph{up} to $y=b$ when $\xi<0$. Since the exponential has modulus $e^{2\pi y\xi}$,
+\[
+ |\widehat f(\xi)|\le\pi A e^{-2\pi b|\xi|}.
+\]
+%In particular, $\widehat f$ is absolutely integrable. Choose $b<a$; do not assume holomorphicity on the boundary of the strip.
+\topic{16. Fourier inversion: statement and proof structure}
+For every $f\in\mathcal F$ and every real $x$,
+\[
+ \boxed{f(x)=\int_\R\widehat f(\xi)e^{2\pi i x\xi}\,d\xi.}
+\]
+%\begin{enumerate}[itemsep=3pt]
+%\item Split the frequency integral at $0$. Shift the defining contour down for positive frequencies and up for negative frequencies.
+%\item Interchange integrals only after using the integrable majorant
+%$A(1+u^2)^{-1}e^{-2\pi b|\xi|}$. Evaluate the inner exponential integral.
+%\item With both $L_\pm=\R\pm ib$ oriented left to right, obtain
+%\[
+% \int_0^\infty\widehat f(\xi)e^{2\pi ix\xi}\,d\xi
+% =\frac1{2\pi i}\int_{L_-}\frac{f(z)}{z-x}\,dz,\qquad
+% \int_{-\infty}^0\widehat f(\xi)e^{2\pi ix\xi}\,d\xi
+% =-\frac1{2\pi i}\int_{L_+}\frac{f(z)}{z-x}\,dz.
+%\]
+%\item Close the rectangle counterclockwise. The vertical sides vanish, and Cauchy's formula gives $f(x)$. Consequently, the Fourier transform is injective on $\mathcal F$.
+%\end{enumerate}
+\topic{17. Poisson summation formula}
+For $f\in\mathcal F_a$ with $a>0$, using the Fourier-transform convention
+$\widehat f(\xi)=\int_\R f(x)e^{-2\pi i x\xi}\,dx$,
+\[
+ \boxed{\displaystyle\sum_{n\in\Z}f(n)=\sum_{n\in\Z}\widehat f(n).}
+\]
+Both series converge absolutely: moderate decay bounds $|f(n)|$ by
+$A/(1+n^2)$, and contour shifting gives
+$|\widehat f(n)|\le\pi A e^{-2\pi b|n|}$ for any $0<b<a$.
+%
+%\textbf{Proof structure.} Review the residue-theorem proof:
+%\begin{enumerate}
+%\item Integrate $Q(z)=f(z)/(e^{2\pi iz}-1)$ around the counterclockwise
+%rectangle with vertices $\pm(N+\tfrac12)\pm ib$, where $0<b<a$.
+%At each integer $n$, the residue is $f(n)/(2\pi i)$ (zero if the
+%singularity is removable), so the contour integral equals
+%$\sum_{n=-N}^{N}f(n)$.
+%\item On the vertical edges, $e^{2\pi iz}=-e^{-2\pi\Im z}$, so
+%$|e^{2\pi iz}-1|\ge1$. Moderate decay makes these edge integrals tend to
+%zero. With both $L_\pm=\R\pm ib$ oriented left to right, the limit is
+%\[
+% \sum_{n\in\Z}f(n)=\int_{L_-}Q(z)\,dz-\int_{L_+}Q(z)\,dz.
+%\]
+%\item Expand the denominator geometrically:
+%\[
+% \frac1{e^{2\pi iz}-1}
+% =\begin{cases}
+% \displaystyle\sum_{k=1}^{\infty}e^{-2\pi ikz},&z\in L_-,\\[4pt]
+% \displaystyle-\sum_{k=0}^{\infty}e^{2\pi ikz},&z\in L_+.
+% \end{cases}
+%\]
+%The geometric tails are uniformly bounded on each line; multiplying by
+%$|f(u\pm ib)|\le A/(1+u^2)$ justifies integrating term by term.
+%Contour shifting identifies the lower-line terms with $\widehat f(k)$,
+%$k\ge1$, and the upper-line terms with $\widehat f(-k)$, $k\ge0$.
+%Together these give all integer frequencies, with the zero frequency
+%counted once.
+%\end{enumerate}
+%
+%\textbf{Applying the formula.} Check the strip and decay hypotheses,
+%compute $\widehat f$, and then sum its values at the integers. For $h>0$,
+%applying the formula to $g(x)=f(hx)$ gives the useful scaled version
+%\[
+% \boxed{\displaystyle
+% \sum_{n\in\Z}f(hn)=\frac1h\sum_{k\in\Z}\widehat f(k/h).}
+%\]
+%Review Homework 6, Problem 5 for an application.
+
+%\newpage
+%\pageheading{Practice and a final self-check}{Attempt these without notes; justify hypotheses and limiting steps.}
+%\begin{enumerate}
+%\item Determine all points where $f(z)=|z|^2$ is complex differentiable. Is it holomorphic on any nonempty open set? Prove that a real-valued holomorphic function on a domain is constant.
+%\item Find the radius of convergence of $\sum_{n\ge1}2^n z^{n^2}$ and discuss its boundary. Compute the first four coefficients of $(1-z-z^2)^{-1}$.
+%\item Prove that a holomorphic function $f$ on a connected domain which vanishes at distinct points converging to a point of that domain must be zero. Explain why convergence to a boundary point is insufficient.
+%\item Explain why $1/z$ has no primitive on $\C\setminus\{0\}$, but has one on the slit plane $\C\setminus(-\infty,0]$. Compute $\int_{|z|=2}e^z/z^3\,dz$ with positive orientation.
+%\item If $f$ is entire and $|f(z)|\le C(1+|z|^3)$, prove that $f$ is a polynomial of degree at most $3$. State precisely where Cauchy estimates are used.
+%\item Find the Laurent expansion of $1/((z-1)(z-2))$ about $0$ on each of $|z|<1$, $1<|z|<2$, and $|z|>2$. Classify the singularity at $0$ of $\sin z/z$, $\sin z/z^3$, and $e^{1/z}$, and find their residues there.
+%\item Evaluate, by contour integration,
+%\[
+% \int_{-\infty}^{\infty}\frac{dx}{x^4+1},\qquad
+% \int_0^{2\pi}\frac{d\theta}{5-4\cos\theta}.
+%\]
+%Specify the contour, poles, residues, orientation, and any estimates needed.
+%\item Use Rouch\'e's theorem to count the zeros of $z^5+3z+1$ in $|z|<1$ and $|z|<2$. How many lie in $1<|z|<2$? Check the boundary inequalities.
+%\item Prove Schwarz's lemma, including the equality cases. Deduce the classification of automorphisms of $\D$. Then prove that a holomorphic $f:\D\to\D$ fixing two distinct points is the identity.
+%\item Construct an analytic isomorphism from $\{z:0<\arg z<\pi/3\}$ to $\D$. Give its inverse with an explicit branch choice. Prove the stated image and injectivity of $J(z)=z+1/z$ on $|z|>1$.
+%\item For $c>0$, prove that $f(z)=c/(c^2+z^2)$ belongs to $\mathcal F_a$ for every $0<a<c$. Compute its Fourier transform for $\xi>0$, $\xi<0$, and $\xi=0$ by residues. Then use Fourier inversion to evaluate
+%\[
+% \int_\R e^{-2\pi c|\xi|}e^{2\pi i x\xi}\,d\xi.
+%\]
+%\item Reproduce the contour-shifting and Fourier inversion proofs. Identify the estimates that justify (i) discarding vertical sides, (ii) absolute integrability of $\widehat f$, and (iii) interchanging the two integrals.
+%\end{enumerate}
+%\topic{Before you finish studying}
+%Can you state the main theorems with all hypotheses, select a useful contour or dominant term, identify the correct annulus or branch, and supply the needed convergence estimates? Revisit any question for which you can quote a formula but cannot explain why it applies.
+%
+%\textbf{Course references.} Lectures 1--30 and Lecture 31, Section 1; Homework 1--6 (Homework 6, Problem 5 uses Poisson summation). Earlier midterm review sheets help organize the foundations, but their exclusions do not apply to this cumulative review.
+\end{document}
