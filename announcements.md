@@ -11,6 +11,9 @@
 # The site sorts by date and shows the newest first, so old announcements
 # stay on the page as a running log.
 
+## 2026-12-04
+[Homework 6 solutions](hw/hw-06-solutions.pdf) are now available.
+
 ## 2026-12-02
 [Solutions to the past final exam questions](exams/past-final-solutions.pdf) are now available. The numbering matches the [question packet](exams/past-final-questions.pdf).
 
