@@ -737,7 +737,7 @@ $\{\Real s>0\}$, so uniqueness gives their equality on $\C$.
 \end{proof}
 
 To conclude our study of $\Gamma(s)$ for now, we record one more classical
-identity (which we take without proof) and deduce a crucial corollary that
+identity (with a guided proof below) and deduce a crucial corollary that
 we will need when we continue $\zeta(s)$ in Lecture~33.
 
 \begin{lemma}[Euler's reflection formula]\label{lem:reflection}
@@ -748,6 +748,58 @@ For all $s\in\C\setminus\Z$,
 \end{equation}
 where $\sin(\pi s) = \dfrac{e^{i\pi s}-e^{-i\pi s}}{2i}$ for $s\in\C$.
 \end{lemma}
+
+\begin{exercise}[Reflection formula: worked hint]\label{ex:reflection-proof}
+Prove Lemma~\ref{lem:reflection} by first taking $s$ real with $0<s<1$,
+then using analytic continuation. The following steps give a worked hint.
+
+\textbf{1. Reduce the product to one integral.}
+The defining integrals have nonnegative integrands, so we may combine
+them and change variables $x=rt$, $y=r(1-t)$, where $r>0$ and $0<t<1$.
+The absolute Jacobian is $r$, and hence
+\[
+ \Gamma(s)\Gamma(1-s)
+ =\int_0^\infty\!\int_0^\infty
+ e^{-(x+y)}x^{s-1}y^{-s}\,dx\,dy
+ =\left(\int_0^\infty e^{-r}\,dr\right)
+   \int_0^1 t^{s-1}(1-t)^{-s}\,dt.
+\]
+Substituting $u=t/(1-t)$ in the last integral gives
+\[
+ \Gamma(s)\Gamma(1-s)=I(s),\qquad
+ I(s)=\int_0^\infty\frac{u^{s-1}}{1+u}\,du.
+\]
+
+\textbf{2. Evaluate $I(s)$ by a keyhole contour.}
+Use $f(z)=z^{s-1}/(1+z)$ with
+$z^{s-1}=\exp((s-1)(\log|z|+i\arg z))$ and $0<\arg z<2\pi$;
+the branch cut is the positive real axis. Take the positively oriented
+boundary of the slit annulus $\varepsilon<|z|<R$, with
+$0<\varepsilon<1<R$, interpreting the banks as limits from within the
+slit domain. The upper bank runs from $\varepsilon$ to $R$,
+and the lower bank runs back from $R$ to $\varepsilon$.
+Their limiting contributions sum to
+\[
+ (1-e^{2\pi i s})\int_\varepsilon^R
+ \frac{u^{s-1}}{1+u}\,du.
+\]
+The outer circle contributes at most
+$2\pi R^s/(R-1)\to0$ as $R\to\infty$, and the inner circle at most
+$2\pi\varepsilon^s/(1-\varepsilon)\to0$ as $\varepsilon\to0$.
+The only pole enclosed is $z=-1$, with residue $e^{i\pi(s-1)}$.
+Thus the residue theorem gives
+\[
+ (1-e^{2\pi i s})I(s)=2\pi i\,e^{i\pi(s-1)}.
+\]
+Using $1-e^{2\pi i s}=-2i e^{i\pi s}\sin(\pi s)$, simplify to obtain
+$I(s)=\pi/\sin(\pi s)$.
+
+\textbf{3. Extend the identity.}
+Both $\Gamma(s)\Gamma(1-s)$ and $\pi/\sin(\pi s)$ are holomorphic
+on the connected domain $\C\setminus\Z$. They agree on $(0,1)$,
+which has a limit point in that domain. The identity theorem therefore
+proves the reflection formula for every $s\in\C\setminus\Z$.
+\end{exercise}
 
 \begin{corollary}[Zeros of $1/\Gamma(s)$]\label{cor:inv-gamma}
 The function $1/\Gamma(s)$ extends to an \emph{entire} function on $\C$
